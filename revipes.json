@@ -1,0 +1,17 @@
+{
+	"rcpId": 1,
+	"userId": 1,
+	"rcpPhoto": null,
+	"rcpName": "Test Recipe",
+	"rcpDesc": "Test Recipe",
+	"vegetarian": false,
+	"vegan": false,
+	"halal": false,
+	"glutenFree": false,
+	"dairyFree": false,
+	"prepTime": 10,
+	"cookTime": 10,
+	"servings": 2,
+	"allergens": "Test Recipe",
+	"likes": 0
+}

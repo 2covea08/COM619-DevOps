@@ -1,0 +1,12 @@
+{
+	"userId": 1,
+	"pfp": null,
+	"fName": "Test",
+	"sName": "User",
+	"dispName": "TestUser",
+	"email": "testuser@test.com",
+	"pword": "password",
+	"bio": "Test Bio",
+	"darkMode": false,
+	"units": false
+}
