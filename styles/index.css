@@ -1,0 +1,36 @@
+body{
+    background: #EEE9DE;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#header{
+    height: 10vh;
+}
+
+#main{
+    background: #FFFDF8;
+    height: 50vh;
+}
+
+#mainSub{
+    color: #D9653B;
+    padding-top: 10px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#mainTitle{
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#mainDesc{
+    color: #697066;
+    padding-top: 5px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    margin: 0;
+}
