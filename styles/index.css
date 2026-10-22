@@ -7,10 +7,26 @@ body{
     height: 10vh;
     display: flex;
     align-items: center;
+    justify-content: center;
 }
 
 #pTitle{
     margin: 0;
+}
+
+#navbar ul{
+    list-style-type: none;
+    padding-left: 5vw;
+    padding-right: 5vw;
+}
+
+#navbar li {
+    display: inline-block;
+    background: #FFFDF8;
+    font-size: 1.5vh;
+    width: 12vw;
+    height: 2.5vh;
+    text-align: center;
 }
 
 #main{
@@ -97,6 +113,18 @@ body{
 
 #searchContainer label{
     font-size: 3vh;
+}
+
+#searchContainer input {
+    height: 3vh;
+    width: 20vw;
+    font-size: 2.5vh;
+}
+
+#searchContainer button{
+    width: 7.5vw;
+    height: 3vh;
+    font-size: 1.5vh;
 }
 
 #footer{
