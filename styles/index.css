@@ -10,24 +10,79 @@ body{
     justify-content: center;
 }
 
+#title img{
+    height: 8vh;
+}
+
 #pTitle{
     margin: 0;
 }
 
-#navbar ul{
-    list-style-type: none;
-    padding-left: 5vw;
-    padding-right: 5vw;
+.navbar{
+    overflow: hidden;
+    background: #FFFDF8;
 }
 
-#navbar li {
-    display: inline-block;
-    background: #FFFDF8;
-    font-size: 1.5vh;
-    width: 12vw;
-    height: 2.5vh;
+.navbar a{
+    float: left;
     text-align: center;
+    padding-left: 1vw;
+    padding-right: 1vw;
 }
+
+.ddmContainer{
+    float: left;
+    overflow: hidden;
+}
+
+.ddmContainer .ddmButton{
+    background: inherit;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    margin: 0;
+}
+
+.navbar a:hover, .ddmContainer:hover .ddmButton{
+    background: #17231B;
+    color: white;
+}
+
+.ddmContent{
+    display: none;
+    position: absolute;
+    background: #D9653B;
+    min-width: 10vw;
+    z-index: 1;
+}
+
+.ddmContent a{
+    float: none;
+    color: black;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    display: block;
+    text-align: left;
+}
+
+.ddmContent a:hover{
+    background: #8b3110;
+}
+
+.ddmContainer:hover .ddmContent{
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 #main{
     background: #FFFDF8;
@@ -102,13 +157,15 @@ body{
 }
 
 #searchContainer{
-    width: 100vw;
+    /* width: 90vw; */
     height: 10vh;
     border: black 1px solid;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     margin-top: 5vh;
+    /* margin-left: 2vw;
+    margin-right: 2vw; */
 }
 
 #searchContainer label{
@@ -117,7 +174,7 @@ body{
 
 #searchContainer input {
     height: 3vh;
-    width: 20vw;
+    width: 25vw;
     font-size: 2.5vh;
 }
 
@@ -133,3 +190,7 @@ body{
     margin: 0;
     color: white;
 }
+
+/* @media only screen and (max-width: 750px){
+
+} */
