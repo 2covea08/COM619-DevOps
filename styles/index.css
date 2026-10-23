@@ -25,7 +25,6 @@ body{
 
 .navbar{
     overflow: hidden;
-    background: #FFFDF8;
 }
 
 .navbar a{
@@ -48,6 +47,7 @@ body{
     padding-right: 1vw;
     width: 15vw;
     margin: 0;
+    background: #FFFDF8;
 }
 
 .navbar a:hover, .ddmContainer:hover .ddmButton{
@@ -75,7 +75,7 @@ body{
 }
 
 .ddmContent a:hover{
-    background: #8b3110;
+    background: #c43d0c;
 }
 
 .ddmContainer:hover .ddmContent{
