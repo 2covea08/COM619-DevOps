@@ -1,0 +1,16 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        "strict": true,
+        "esModuleInterop": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "jsx": "preserve",
+        "module" : "nodenext",
+        "moduleResolution": "nodenext",
+        "paths" : {
+            "*" : ["./types/*"]
+        }
+    },
+    "files": ["server.ts","src/main.ts"]
+}
