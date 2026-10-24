@@ -1,26 +1,83 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+body{
+    background: #EEE9DE;
+    font-family: 'Times New Roman', Times, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+#header{
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+#title{
+    margin-left: 2vw;
+    margin-right: 2vw;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+#title img{
+    height: 8vh;
+}
+
+#pTitle{
+    margin: 0;
+}
+
+.navbar{
+    overflow: hidden;
+}
+
+.navbar a{
+    float: left;
+    text-align: center;
+    padding-left: 1vw;
+    padding-right: 1vw;
+}
+
+.ddmContainer{
+    float: left;
+    overflow: hidden;
+    padding-left: 2vw;
+    padding-right: 2vw;
+}
+
+.ddmContainer .ddmButton{
+    background: inherit;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    width: 15vw;
+    margin: 0;
+    background: #FFFDF8;
+}
+
+.navbar a:hover, .ddmContainer:hover .ddmButton{
+    background: #17231B;
+    color: white;
+}
+
+.ddmContent{
+    display: none;
+    position: absolute;
+    background: #D9653B;
+    width: 15vw;
+    z-index: 1;
+}
+
+.ddmContent a{
+    float: none;
+    color: black;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: 1vw;
+    padding-bottom: 1vw;
+    display: block;
+    text-align: left;
+}
+
+.ddmContent a:hover{
+    background: #c43d0c;
+}
+
+.ddmContainer:hover .ddmContent{
+    display: block;
 }
