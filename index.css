@@ -155,15 +155,11 @@ body{
 }
 
 #searchContainer{
-    /* width: 90vw; */
     height: 10vh;
-    border: black 1px solid;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     margin-top: 5vh;
-    /* margin-left: 2vw;
-    margin-right: 2vw; */
 }
 
 #searchContainer label{
