@@ -8,6 +8,7 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
+    border-bottom: black 1px solid;
 }
 
 #title{
@@ -113,7 +114,6 @@ body{
 
 #quickSearch{
     height: 5vh;
-    border: black 1px solid;
     display: flex;
     align-items: center;
     justify-content: space-evenly;
@@ -207,7 +207,6 @@ body{
 
 #searchContainer{
     height: 10vh;
-    border: black 1px solid;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
