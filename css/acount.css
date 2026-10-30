@@ -84,7 +84,7 @@ body{
 }
 
 #main{
-    background: #FFFDF8;
+    background: #EEE9DE;
     height: 75vh;
     margin: 0;
 }
@@ -125,27 +125,33 @@ body{
 }
 
 #tbLeft{
-    border: black 1px solid;
+    /* border: black 1px solid; */
     width:40vw;
+    background: #FFFDF8;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
 }
 
 #tbRight{
-    border: black 1px solid;
+    /* border: black 1px solid; */
     display: flex;
     align-items: center;
     width: 40vw;
     justify-content: space-evenly;
+    background: #FFFDF8;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
 }
 
 #user{
-    border: black 1px solid;
+    /* border: black 1px solid; */
     display: flex;
     align-items: center;
     width: 20vw;
 }
 
 #stats{
-    border: black 1px solid;
+    /* border: black 1px solid; */
     display: flex;
     align-items: center;
     width: 15vw;
@@ -168,15 +174,13 @@ body{
     margin: 0;
 }
 
-.sectHead{
+/* .sectHead{
     border: black 1px solid;
-    width:90vw;
-}
+} */
 
 #profileSect{
-    display: inline-block;
-    align-items: center;
-    justify-content: center;
+    background: #FFFDF8;
+    padding: 2vh;
 }
 
 #profileImage{
@@ -191,59 +195,65 @@ body{
     align-items: center;
 }
 
-#profile{
+/* #profile{
     border: black 1px solid;
 }
 
 #pfp{
     border: red 1px solid;
-}
+} */
 
 #pfpOverview{
-    border: blue 1px solid;
+    /* border: blue 1px solid; */
     display: flex;
     justify-content: space-evenly;
     align-items: center;
 }
 
-#profileImage{
+/* #profileImage{
     border: green 1px solid;
-}
+} */
 
-#pfpTitle{
+/* #pfpTitle{
     border: palevioletred 1px solid;
-}
+} */
 
 #pfpOptions{
-    border: cyan 1px solid;
+    /* border: cyan 1px solid; */
     display: flex;
     justify-content: space-evenly;
     align-items: center;
 }
 
-#profileDetails{
-    border: darkmagenta 1px solid;
+#profile label{
+    font-size: x-large;
 }
+
+/* #profileDetails{
+    border: darkmagenta 1px solid;
+} */
 
 #name_email{
-    border: cyan 1px solid;
+    /* border: cyan 1px solid; */
     display: flex;
     justify-content: space-evenly;
     align-items: center;
+    padding-top: 2vh;
+    padding-bottom: 2vh;
 }
 
 #name{
-    border: darkblue 1px solid;
-    width:30vw;
-}
-
-#name p{
-    margin: 0;
+    /* border: darkblue 1px solid; */
+    width:35vw;
+    display: flex;
+    flex-direction: column;
 }
 
 #email{
-    border: darkred 1px solid;
-    width:30vw;
+    /* border: darkred 1px solid; */
+    width:35vw;
+    display: flex;
+    flex-direction: column;
 }
 
 #email p{
@@ -252,4 +262,29 @@ body{
 
 #emailIn, #nameIn{
     width: 25vw;
+}
+
+#bio{
+    padding-top: 2vh;
+    /* border: red 1px solid; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 2vh;
+}
+
+#save{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-bottom: 2vh;
+}
+
+#saveProfile{
+    background: #17231B;
+    color: white;
+    width: 20vw;
+    height: 5vh;
+    font-size: x-large;
+    font-family: 'Times New Roman', Times, serif;
 }

@@ -94,24 +94,34 @@
                 <div id="profileDetails">
                     <div id="name_email">
                         <div id="name">
-                            <p>Display name</p>
-                            <input id="nameIn">
+                            <label for="nameIn">Name</label> 
+                            <input type="text" id="nameIn" name="nameIn">
                         </div>
                         <div id="email">
-                            <p>Email</p>
-                            <input id="emailIn">
+                            <label for="emailIn">Email</label>
+                            <input type="text" id="emailIn" name="emailIn">
                             <p>Your email stays private</p>
                         </div>
                         
                     </div>
+                    
+                    <div id="bio">
+                        <label for="bioIn">A short bio about yourself</label>
+                        <textarea id="bioIn" name="bioIn" rows="10" cols="70"></textarea>
+                    </div>
+                    
+                    <div id="save">
+                        <button id="saveProfile">Save changes</button>
+                    </div>
+                        
                 </div>
             </div>
         </div>
     </div>
 
-    <div id="footer">
+    <!-- <div id="footer">
         This is a footer
-    </div>
+    </div> -->
 
 </body>
 </html>
