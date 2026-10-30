@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/browse.css" />
+    <link rel="stylesheet" href="css/acount.css" />
     <title>Your Profile</title>
 </head>
 
@@ -42,15 +42,76 @@
     </div>
 
     <div id="main">
-        <p id="mainSub">Your Student Kitechen</p>
-        <h1 id="mainTitle">Welcome back, Test!</h1>
-        <p id="mainDesc">Keep your profile fresh, tune your cooking preferences and manage the recipes you share with student cooks.</p>
+        <div class="section">
+            <div id="tbLeft">
+                <p class="subtitle">Your Student Kitchen</p>
+                <h1 class="title">Good to see you, *Insert User First Name Here*!</h1>
+                <p class="decription">Keep your profile fresh, tune your cooking preferences and manage the recipes you share with student cooks.</p>
+            </div>
+            
+            <div id="tbRight">
+                <div id="user">
+                    <img id="profileImage" src="images/pfpplaceholder.png" alt="Profile Image Placeholder">
+                    <h2>User Display Name</h2>
+                </div>
+                <div id="stats">
+                    <div id="recipe">
+                        <h2>No.</h2>
+                        <p>Recipes</p>
+                    </div>
+                    <div id="likes">
+                        <h2>No.</h2>
+                        <p>Likes</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div id="profileSect">
+            <div class="sectHead">
+                <p class="subtitle">Profile</p>
+                <h1 class="title">Your profile details</h1>
+                <p class="decription">This is how you appear when you publish recipes and join campus conversations.</p>
+            </div>
+
+            <div id="profile">
+                <div id="pfp">
+                    <div id="pfpOverview">
+                        <img id="profileImage" src="images/pfpplaceholder.png" alt="Profile Image Placeholder">
+                        <div id="pfpTitle">
+                            <h4>Profile picture</h4>
+                            <p>Use a clear JPG or PNG. Square photos work best, up to 5 MB.</p>
+                        </div> 
+                    </div>
+                    
+                    <div id="pfpOptions">
+                        <button id="upload">Upload photo</button>
+                        <button id="remove">Remove photo</button>
+                    </div>
+                </div>
+
+                <div id="profileDetails">
+                    <div id="name_email">
+                        <div id="name">
+                            <p>Display name</p>
+                            <input id="nameIn">
+                        </div>
+                        <div id="email">
+                            <p>Email</p>
+                            <input id="emailIn">
+                            <p>Your email stays private</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div id="footer">
         This is a footer
     </div>
-    <script src="java/browse.js"></script>
 
 </body>
 </html>

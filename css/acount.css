@@ -89,7 +89,7 @@ body{
     margin: 0;
 }
 
-#mainSub{
+.subtitle{
     color: #D9653B;
     padding-top: 10px;
     padding-bottom: 5px;
@@ -97,14 +97,14 @@ body{
     margin: 0;
 }
 
-#mainTitle{
+.title{
     padding-top: 5px;
     padding-bottom: 5px;
     padding-left: 10px;
     margin: 0;
 }
 
-#mainDesc{
+.decription{
     color: #697066;
     padding-top: 5px;
     padding-bottom: 10px;
@@ -117,4 +117,139 @@ body{
     background: #17231B;
     margin: 0;
     color: white;
+}
+
+.section{
+    display: flex;
+    justify-content: space-evenly;
+}
+
+#tbLeft{
+    border: black 1px solid;
+    width:40vw;
+}
+
+#tbRight{
+    border: black 1px solid;
+    display: flex;
+    align-items: center;
+    width: 40vw;
+    justify-content: space-evenly;
+}
+
+#user{
+    border: black 1px solid;
+    display: flex;
+    align-items: center;
+    width: 20vw;
+}
+
+#stats{
+    border: black 1px solid;
+    display: flex;
+    align-items: center;
+    width: 15vw;
+    justify-content: space-evenly;
+}
+
+#recipe h2, #recipe p, #likes h2, #likes p{
+    padding: 0.5vw;
+    margin: 0;
+}
+
+#user img{
+    padding: 1vw;
+    margin: 0;
+    width: 3vw;
+}
+
+#user h2{
+    padding: 1vw;
+    margin: 0;
+}
+
+.sectHead{
+    border: black 1px solid;
+    width:90vw;
+}
+
+#profileSect{
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+}
+
+#profileImage{
+    padding: 1vw;
+    margin: 0;
+    width: 10vw;
+}
+
+#pfp, #pfpoptions{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+#profile{
+    border: black 1px solid;
+}
+
+#pfp{
+    border: red 1px solid;
+}
+
+#pfpOverview{
+    border: blue 1px solid;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+#profileImage{
+    border: green 1px solid;
+}
+
+#pfpTitle{
+    border: palevioletred 1px solid;
+}
+
+#pfpOptions{
+    border: cyan 1px solid;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+#profileDetails{
+    border: darkmagenta 1px solid;
+}
+
+#name_email{
+    border: cyan 1px solid;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+#name{
+    border: darkblue 1px solid;
+    width:30vw;
+}
+
+#name p{
+    margin: 0;
+}
+
+#email{
+    border: darkred 1px solid;
+    width:30vw;
+}
+
+#email p{
+    margin: 0;
+}
+
+#emailIn, #nameIn{
+    width: 25vw;
 }
