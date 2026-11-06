@@ -287,6 +287,12 @@ body{
     background:#29402E ;
     color: white;
 }
+#rm{
+    color:#697066
+}
+#crelnk{
+    color: #D9653B
+}
 
 #footer{
     height: 15vh;
