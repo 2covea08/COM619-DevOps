@@ -147,13 +147,15 @@ body{
 }
 
 #main{
-    background: #EEE9DE;
-    height: 75vh;
+    background: var(--cont-color);
     margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .subtitle{
-    color: #D9653B;
+    color: var(--sub-text-color);
     padding-top: 10px;
     padding-bottom: 5px;
     padding-left: 10px;
@@ -168,7 +170,7 @@ body{
 }
 
 .decription{
-    color: #697066;
+    color: var(--desc-text-color);
     padding-top: 5px;
     padding-bottom: 10px;
     padding-left: 10px;
@@ -177,12 +179,12 @@ body{
 
 #footer{
     height: 15vh;
-    background: #17231B;
+    background: var(--footer-color);
     margin: 0;
-    color: white;
+    color: var(--footer-text-color);
 }
 
-.section{
+#statsSect{
     display: flex;
     justify-content: space-evenly;
 }
@@ -190,9 +192,11 @@ body{
 #tbLeft{
     /* border: black 1px solid; */
     width:40vw;
-    background: #FFFDF8;
+    background: var(--base-color);
     margin-top: 2vh;
     margin-bottom: 2vh;
+    margin-left: 2vw;
+    margin-right: 2vw;
 }
 
 #tbRight{
@@ -201,9 +205,11 @@ body{
     align-items: center;
     width: 40vw;
     justify-content: space-evenly;
-    background: #FFFDF8;
+    background: var(--base-color);
     margin-top: 2vh;
     margin-bottom: 2vh;
+    margin-left: 2vw;
+    margin-right: 2vw;
 }
 
 #user{
@@ -237,13 +243,13 @@ body{
     margin: 0;
 }
 
-/* .sectHead{
-    border: black 1px solid;
-} */
-
 #profileSect{
-    background: #FFFDF8;
-    padding: 2vh;
+    background: var(--base-color);
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    margin-left: 2vw;
+    margin-right: 2vw;
+    width: 90vw;
 }
 
 #profileImage{
@@ -258,28 +264,12 @@ body{
     align-items: center;
 }
 
-/* #profile{
-    border: black 1px solid;
-} */
-
-/* #pfp{
-    border: red 1px solid;
-} */
-
 #pfpOverview{
     /* border: blue 1px solid; */
     display: flex;
     justify-content: space-evenly;
     align-items: center;
 }
-
-/* #profileImage{
-    border: green 1px solid;
-} */
-
-/* #pfpTitle{
-    border: palevioletred 1px solid;
-} */
 
 #pfpOptions{
     /* border: cyan 1px solid; */
@@ -291,10 +281,6 @@ body{
 #profile label{
     font-size: x-large;
 }
-
-/* #profileDetails{
-    border: darkmagenta 1px solid;
-} */
 
 #name_email{
     /* border: cyan 1px solid; */
@@ -336,18 +322,27 @@ body{
     padding-bottom: 2vh;
 }
 
-#save{
+#save, #prefSave{
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     padding-bottom: 2vh;
 }
 
-#saveProfile{
+#saveProfile, #savePreferences{
     background: #17231B;
     color: white;
     width: 20vw;
     height: 5vh;
     font-size: x-large;
     font-family: 'Times New Roman', Times, serif;
+}
+
+#preferences{
+    background: var(--base-color);
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    margin-left: 2vw;
+    margin-right: 2vw;
+    width: 90vw;
 }
