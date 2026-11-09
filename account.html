@@ -141,7 +141,7 @@
                         <label for="dp1">Vegetarian</label>
                         <input type="checkbox" id="dp2" name="dp2" value="vegan">
                         <label for="dp2">Vegan</label>
-                        <input type="checkbox" id="dp4" name="dp4" value="halal">
+                        <input type="checkbox" id="dp3" name="dp3" value="halal">
                         <label for="dp3">Halal</label>
                         <input type="checkbox" id="dp4" name="dp4" value="gf">
                         <label for="dp4">Gluten-free</label>
@@ -161,21 +161,132 @@
 
                 <div id="setRight">
                     <h3>Discovery & updates</h3>
-                    <div id="prs">
+                    <div class="d-u">
                         <div id="prsText">
                             <h4>Personalised recipe suggestions</h4>
-                            <p>Use your saves and preferences to improve recommendations.</p>
-                        </div>
-                        <div id="prsSlider">
-
+                            <input type="checkbox" id="prs" name="prs" value="prs">
+                            <label for="prs">Use your saves and preferences to improve recommendations.</label>
                         </div>
                     </div>
-                    
-
+                    <div class="d-u">
+                        <div id="weeklyEmail">
+                            <h4>Weekly student recipe email</h4>
+                            <input type="checkbox" id="wkEmail" name="wkEmail" value="wkEmail">
+                            <label for="wkEmail">A useful Sunday recipe, campus tips and seasonal ideas.</label>
+                        </div>
+                    </div>
+                    <div class="d-u">
+                        <div id="recipeActivity">
+                            <h4>Recipe activity</h4>
+                            <input type="checkbox" id="rcpActivity" name="rcpActivity" value="rcpActivity">
+                            <label for="rcpActivity">Email me when someone saves or comments on my recipe.</label>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="prefSave">
                     <button id="savePreferences">Save preferences</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="myRecipes">
+            <div class="sectHead">
+                <p class="subtitle">Your student recipes</p>
+                <h1 class="title">Recipes you’re sharing</h1>
+                <p class="decription">Review performance, update a published recipe or pick up a draft exactly where you left it.</p>
+            </div>
+            
+            <div id="filter">
+                <button id="all">All recipes</button>
+                <button id="published">Published</button>
+                <button id="drafts">Drafts</button>
+            </div>
+
+            <div class="rcpContainer">
+                <div class="rcp">
+                    <div class="imgContainer">
+                        <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                    </div>
+
+                    <div class="info">
+                        <p>Status</p>
+                        <h2>This is a test.</h2>
+                        <p>By Test User - 10 mins - serves 2</p>
+                    </div>
+
+                    <div class="rcpStats">
+                        <div class="rcpViews">
+                            <h3>0</h3>
+                            <p>Views</p>
+                        </div>
+                        <div class="rcpSaves">
+                            <h3>0</h3>
+                            <p>Saves</p>
+                        </div>
+                    </div>
+
+                    <div class="rcpButtons">
+                        <button class="editRcp">Edit recipe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rcpContainer">
+                <div class="rcp">
+                    <div class="imgContainer">
+                        <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                    </div>
+
+                    <div class="info">
+                        <p>Status</p>
+                        <h2>This is a test.</h2>
+                        <p>By Test User - 10 mins - serves 2</p>
+                    </div>
+
+                    <div class="rcpStats">
+                        <div class="rcpViews">
+                            <h3>0</h3>
+                            <p>Views</p>
+                        </div>
+                        <div class="rcpSaves">
+                            <h3>0</h3>
+                            <p>Saves</p>
+                        </div>
+                    </div>
+
+                    <div class="rcpButtons">
+                        <button class="editRcp">Edit recipe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rcpContainer">
+                <div class="rcp">
+                    <div class="imgContainer">
+                        <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                    </div>
+
+                    <div class="info">
+                        <p>Status</p>
+                        <h2>This is a test.</h2>
+                        <p>By Test User - 10 mins - serves 2</p>
+                    </div>
+
+                    <div class="rcpStats">
+                        <div class="rcpViews">
+                            <h3>0</h3>
+                            <p>Views</p>
+                        </div>
+                        <div class="rcpSaves">
+                            <h3>0</h3>
+                            <p>Saves</p>
+                        </div>
+                    </div>
+
+                    <div class="rcpButtons">
+                        <button class="editRcp">Edit recipe</button>
+                    </div>
                 </div>
             </div>
         </div>
