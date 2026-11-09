@@ -30,6 +30,36 @@
     --ddm-cont-hover: #7A7A7A;
 }
 
+#mdoeSwitch{
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--base-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+#mdoeSwitch svg{
+    fill: var(--main-text-color)
+}
+
+#mdoeSwitch svg:last-child{
+    display: none;
+}
+
+.darkmode #mdoeSwitch svg:first-child{
+    display: none;
+}
+
+.darkmode #mdoeSwitch svg:last-child{
+    display: block;
+}
+
 body{
     background: var(--base-color);
     font-family: 'Times New Roman', Times, serif;

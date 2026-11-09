@@ -1,6 +1,69 @@
+:root{
+    --base-color: #EEE9DE;
+    --sub-text-color: #D9653B;
+    --main-text-color: #000000;
+    --desc-text-color: #697066;
+    --cont-color: #FFFDF8;
+    
+    --footer-color: #17231B;
+    --footer-text-color: #FFFFFF;
+    
+    --ddm-btn-base: #FFFDF8;
+    --ddm-btn-hover: #17231B;
+    --ddm-cont-base: #D9653B;
+    --ddm-cont-base-text: #000000;
+    --ddm-cont-hover-text: #FFFFFF;
+    --ddm-cont-hover: #c43d0c;
+}
+
+.darkmode{
+    --base-color: #212121;
+    --sub-text-color: #FFFFFF;
+    --main-text-color: #FFFFFF;
+    --desc-text-color: #FFFFFF;
+    --cont-color: #4D4D4D;
+    
+    --footer-color: #292929;
+    
+    --ddm-btn-hover: #4D4D4D;
+    --ddm-cont-base: #949494;
+    --ddm-cont-hover: #7A7A7A;
+}
+
+#mdoeSwitch{
+    height: 50px;
+    width: 50px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--base-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+#mdoeSwitch svg{
+    fill: var(--main-text-color)
+}
+
+#mdoeSwitch svg:last-child{
+    display: none;
+}
+
+.darkmode #mdoeSwitch svg:first-child{
+    display: none;
+}
+
+.darkmode #mdoeSwitch svg:last-child{
+    display: block;
+}
+
 body{
-    background: #EEE9DE;
+    background: var(--base-color);
     font-family: 'Times New Roman', Times, serif;
+    color: var(--main-text-color)
 }
 
 #header{
@@ -48,25 +111,25 @@ body{
     padding-right: 1vw;
     width: 15vw;
     margin: 0;
-    background: #FFFDF8;
+    background: var(--ddm-btn-base);
 }
 
 .navbar a:hover, .ddmContainer:hover .ddmButton{
-    background: #17231B;
-    color: white;
+    background: var(--ddm-btn-hover);
+    color: var(--ddm-cont-hover-text)
 }
 
 .ddmContent{
     display: none;
     position: absolute;
-    background: #D9653B;
+    background: var(--ddm-cont-base);
     width: 15vw;
     z-index: 1;
 }
 
 .ddmContent a{
     float: none;
-    color: black;
+    color: var(--ddm-cont-base-text);
     padding-left: 1vw;
     padding-right: 1vw;
     padding-top: 1vw;
@@ -76,7 +139,7 @@ body{
 }
 
 .ddmContent a:hover{
-    background: #c43d0c;
+    background: var(--ddm-cont-hover);
 }
 
 .ddmContainer:hover .ddmContent{
