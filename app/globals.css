@@ -112,6 +112,82 @@ body{
     background: var(--ddm-cont-hover);
 }
 
+.ddmContent button{
+    float: none;
+    color: var(--ddm-cont-base-text);
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: 1vw;
+    padding-bottom: 1vw;
+    display: block;
+    text-align: left;
+}
+
+.ddmContent button:hover{
+    background: var(--ddm-cont-hover);
+}
+
 .ddmContainer:hover .ddmContent{
     display: block;
+}
+
+#mn{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#pgtitle{
+    display: flex;
+    align-items: left;
+    justify-content: space-evenly;
+    flex-direction: column;
+    width: 400px;
+}
+
+#pgtitle p,#pgtitle h1{
+    padding: 5px 0px;
+}
+
+#lgn{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+#form{
+    width: 400px;
+}
+
+#eml,#pwrd{
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+#first,#password{
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin-top: 15px;
+}
+
+.wrap{
+    margin-top: 25px;
+}
+
+.wrap button{
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    background:#29402E ;
+    color: white;
+}
+#rm{
+    color:#697066
+}
+#crelnk{
+    color: #D9653B
 }

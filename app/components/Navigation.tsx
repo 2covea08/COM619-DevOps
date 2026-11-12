@@ -2,8 +2,18 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { auth } from "@/lib/auth";
+import { signOut } from "@/lib/actions/auth-actions";
+import { redirect } from "next/navigation";
 
-export default function Navigation() {
+type Session = typeof auth.$Infer.Session
+
+const handleSignOut = async () => {
+    await signOut();
+    redirect('/');
+}
+
+export default function Navigation({ session }: { session: Session | null }) {
     return(
             <div id="header">
                 <div id="title">
@@ -28,11 +38,13 @@ export default function Navigation() {
                         <i className="fa fa-caret-down"></i>  
                     </button>
                     <div className="ddmContent">
+                        {session && <a>{session.user.username}</a>}
                         <a>My Recipies</a>
                         <a>Favorite Recipes</a>
-                        <a href="account.html">View Profile</a>
-                        <Link href={'/login'}>Login</Link>
-                        <Link href={'/signup'}>Sign-Up</Link>
+                        {session && <Link href="/profile">View Profile</Link>}
+                        {!session && <Link href={'/auth/login'}>Login</Link>}
+                        {!session && <Link href={'/auth/signup'}>Sign-Up</Link>}
+                        {session && <button onClick={handleSignOut}>Sign Out</button>}
                 </div>
             </div>
         </div>
