@@ -44,6 +44,15 @@
     right: 20px;
 }
 
+#main{
+    background: var(--cont-color);
+    margin: 0;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #mdoeSwitch svg{
     fill: var(--main-text-color)
 }
@@ -149,7 +158,7 @@ body{
 .section{
     background: var(--cont-color);
     margin: 0;
-    padding-bottom: 10px;
+    padding: 10px;
 }
 
 .sectSub{
@@ -193,6 +202,7 @@ body{
     width: 90vw;
     margin: 10px;
     padding: 10px;
+    background-color: var(--base-color);
 }    
 
 .section p{

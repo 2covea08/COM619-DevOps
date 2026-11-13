@@ -48,124 +48,129 @@
             </button>
         </div>
     </div>
-    <p class="sectSub">From Your Student Kitchen</p>
-    <h1 class="sectTitle">Create a student recipe.</h1>
-    <p class="sectDesc">Share the meal that gets you through the week. Simple ingredients, a small budget and a little kitchen know-how.</p>
 
-    <div class="section">
-        <p class="sectSub">1 - The Basics</p>
-        <h2 class="sectTitle">Give your recipe a little personality.</h2>
-        <p class="sectDesc">A clear name, a short story and a photo of the finished meal.</p>
-        <div id="stage1">
-            <div id="basicsInputs">
-                <div id="rcpName">
-                    <label for="titleIn">Recipe Title*</label> 
-                    <input type="text" id="titleIn" name="titleIn">
-                    <p>Keep it clear and easy to find.</p>
-                </div>
+    <div id="main">
+        <div class="section">
+            <p class="sectSub">From Your Student Kitchen</p>
+            <h1 class="sectTitle">Create a student recipe.</h1>
+            <p class="sectDesc">Share the meal that gets you through the week. Simple ingredients, a small budget and a little kitchen know-how.</p>
+        </div>
+        
+        <div class="section">
+            <p class="sectSub">1 - The Basics</p>
+            <h2 class="sectTitle">Give your recipe a little personality.</h2>
+            <p class="sectDesc">A clear name, a short story and a photo of the finished meal.</p>
+            <div id="stage1">
+                <div id="basicsInputs">
+                    <div id="rcpName">
+                        <label for="titleIn">Recipe Title*</label> 
+                        <input type="text" id="titleIn" name="titleIn">
+                        <p>Keep it clear and easy to find.</p>
+                    </div>
 
-                <div id="rcpDesc">
-                    <label for="descIn">Short Description*</label> 
-                    <input type="text" id="descIn" name="descIn">
-                    <p>Tell students what makes this meal worth making.</p>
+                    <div id="rcpDesc">
+                        <label for="descIn">Short Description*</label> 
+                        <input type="text" id="descIn" name="descIn">
+                        <p>Tell students what makes this meal worth making.</p>
+                    </div>
                 </div>
-            </div>
-            <div id="rcpPhoto">
-                <p>Recipe Photo*</p>
-                <div class="imgContainer">
-                    <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                <div id="rcpPhoto">
+                    <p>Recipe Photo*</p>
+                    <div class="imgContainer">
+                        <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                    </div>
+                    <button>Change Photo</button>
+                    <button>Remove Photo</button>
                 </div>
-                <button>Change Photo</button>
-                <button>Remove Photo</button>
             </div>
         </div>
-    </div>
 
-    <div class="section">
-        <p class="sectSub">2 - Recipe Details</p>
-        <h2 class="sectTitle">Small budget. Simple kit.</h2>
-        <p class="sectDesc">Help students find a meal that fits their time, kitchen and dietary needs.</p>
-        <div id="stage2">
-            <div id="diet">
-                <h4>Dietary Infromation - Select All That Apply</h4>
-                <div id="dietTick">
-                    <input type="checkbox" id="dp1" name="dp1" value="vegetarian">
-                    <label for="dp1">Vegetarian</label>
-                    <input type="checkbox" id="dp2" name="dp2" value="vegan">
-                    <label for="dp2">Vegan</label>
-                    <input type="checkbox" id="dp3" name="dp3" value="halal">
-                    <label for="dp3">Halal</label>
-                    <input type="checkbox" id="dp4" name="dp4" value="gf">
-                    <label for="dp4">Gluten-free</label>
-                    <input type="checkbox" id="dp5" name="dp5" value="df">
-                    <label for="dp5">Dairy-free</label>
+        <div class="section">
+            <p class="sectSub">2 - Recipe Details</p>
+            <h2 class="sectTitle">Small budget. Simple kit.</h2>
+            <p class="sectDesc">Help students find a meal that fits their time, kitchen and dietary needs.</p>
+            <div id="stage2">
+                <div id="diet">
+                    <h4>Dietary Infromation - Select All That Apply</h4>
+                    <div id="dietTick">
+                        <input type="checkbox" id="dp1" name="dp1" value="vegetarian">
+                        <label for="dp1">Vegetarian</label>
+                        <input type="checkbox" id="dp2" name="dp2" value="vegan">
+                        <label for="dp2">Vegan</label>
+                        <input type="checkbox" id="dp3" name="dp3" value="halal">
+                        <label for="dp3">Halal</label>
+                        <input type="checkbox" id="dp4" name="dp4" value="gf">
+                        <label for="dp4">Gluten-free</label>
+                        <input type="checkbox" id="dp5" name="dp5" value="df">
+                        <label for="dp5">Dairy-free</label>
+                    </div>
+                </div>
+                <div id="stats">
+                    <div id="prep">
+                        <label for="prepIn">Prep Time*</label> 
+                        <input type="text" id="prepIn" name="prepIn">
+                    </div>
+                    <div id="cook">
+                        <label for="cookIn">Cook Time*</label> 
+                        <input type="text" id="cookIn" name="cookIn">
+                    </div>
+                    <div id="serve">
+                        <label for="serveIn">Servings*</label> 
+                        <input type="text" id="serveIn" name="serveIn">
+                    </div>                                
+                </div>
+                <div id="allergen">
+                    <label for="allerIn">Allergens & dietary notes *</label> 
+                    <input type="text" id="allerIn" name="allerIn">
                 </div>
             </div>
-            <div id="stats">
-                <div id="prep">
-                    <label for="prepIn">Prep Time*</label> 
-                    <input type="text" id="prepIn" name="prepIn">
-                </div>
-                <div id="cook">
-                    <label for="cookIn">Cook Time*</label> 
-                    <input type="text" id="cookIn" name="cookIn">
-                </div>
-                <div id="serve">
-                    <label for="serveIn">Servings*</label> 
-                    <input type="text" id="serveIn" name="serveIn">
-                </div>                                
-            </div>
-            <div id="allergen">
-                <label for="allerIn">Allergens & dietary notes *</label> 
-                <input type="text" id="allerIn" name="allerIn">
+        </div>
+
+        <div class="section">
+            <p class="sectSub">3 - Ingredients</p>
+            <h2 class="sectTitle">What goes in?</h2>
+            <p class="sectDesc">List ingredients for 1 serving. Add quantities, useful swaps and optional extras.</p>
+            <div id="stage3">
+                <label for="ingList">
+                    <pre>
+                        Example:
+                        100g Spaghetti,
+                        clove of Garlic, finely chopped
+                    </pre>
+                </label>
+                <textarea id="ingList" name="ingList" rows="10" cols="70"></textarea>
             </div>
         </div>
-    </div>
 
-    <div class="section">
-        <p class="sectSub">3 - Ingredients</p>
-        <h2 class="sectTitle">What goes in?</h2>
-        <p class="sectDesc">List ingredients for 1 serving. Add quantities, useful swaps and optional extras.</p>
-        <div id="stage3">
-            <label for="ingList">
-                <pre>
-                    Example:
-                    100g Spaghetti,
-                    clove of Garlic, finely chopped
-                </pre>
-            </label>
-            <textarea id="ingList" name="ingList" rows="10" cols="70"></textarea>
+        <div class="section">
+            <p class="sectSub">4 - Step-by-step Method</p>
+            <h2 class="sectTitle">Show them how it’s done.</h2>
+            <p class="sectDesc">One action at a time. Include timings, heat levels and how to know it’s ready.</p>
+            <div id="stage4">
+                <label for="ingList">
+                    <pre>
+                        Example:
+                        Step 1: Get the water going
+                        Boil the kettle. Pour the hot water into a saucepan and bring back to the boil on the hob.
+                        Add a pinch of salt. While it heats, peel and finely chop the garlic.
+                    </pre>
+                </label>
+                <textarea id="ingList" name="ingList" rows="10" cols="70"></textarea>
+            </div>
         </div>
-    </div>
 
-    <div class="section">
-         <p class="sectSub">4 - Step-by-step Method</p>
-        <h2 class="sectTitle">Show them how it’s done.</h2>
-        <p class="sectDesc">One action at a time. Include timings, heat levels and how to know it’s ready.</p>
-        <div id="stage4">
-            <label for="ingList">
-                <pre>
-                    Example:
-                    Step 1: Get the water going
-                    Boil the kettle. Pour the hot water into a saucepan and bring back to the boil on the hob.
-                    Add a pinch of salt. While it heats, peel and finely chop the garlic.
-                </pre>
-            </label>
-            <textarea id="ingList" name="ingList" rows="10" cols="70"></textarea>
-        </div>
-    </div>
-
-    <div class="section">
-        <p class="sectSub">5 - Ready to Share</p>
-        <h2 class="sectTitle">Your next meal could be someone’s favourite.</h2>
-        <p class="sectDesc">Give it a final read, then share it with the Student Bites community.</p>
-        <div id="stage5">
-            <input type="checkbox" id="t&c" name="t&c">
-            <label for="t&c">This is my recipe and photo. I’ve checked the ingredients, allergens and cooking instructions, and agree to the community guidelines.</label>
-            <p>Not quite ready? Your draft stays private.</p>
-            <div id="s5buttons">
-                <button>Save Draft</button>
-                <button>Publish Recipe</button>
+        <div class="section">
+            <p class="sectSub">5 - Ready to Share</p>
+            <h2 class="sectTitle">Your next meal could be someone’s favourite.</h2>
+            <p class="sectDesc">Give it a final read, then share it with the Student Bites community.</p>
+            <div id="stage5">
+                <input type="checkbox" id="t&c" name="t&c">
+                <label for="t&c">This is my recipe and photo. I’ve checked the ingredients, allergens and cooking instructions, and agree to the community guidelines.</label>
+                <p>Not quite ready? Your draft stays private.</p>
+                <div id="s5buttons">
+                    <button>Save Draft</button>
+                    <button>Publish Recipe</button>
+                </div>
             </div>
         </div>
     </div>
