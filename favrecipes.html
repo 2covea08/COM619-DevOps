@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/browse.css" />
+    <title>Your Favorite Recipes</title>
+</head>
+
+<body>
+    <div id="header">
+        <div id="title">
+             <a href="index.html"><img class="ph1" src="images/SB_Logo_2.png" alt="Placeholder image."></a>
+        </div>
+
+        <div id="navbar">
+            <div class="ddmContainer">
+                <button class="ddmButton">Meals
+                    <i class="fa fa-caret-down"></i>  
+                </button>
+                <div class="ddmContent">
+                    <a href="browse.html">Search</a>
+                    <a>Trending</a>
+                    <a>Easy</a>
+                    <a>'Gourmet'</a>
+                </div>
+            </div>
+            <div class="ddmContainer">
+                <button class="ddmButton">Account
+                    <i class="fa fa-caret-down"></i>  
+                </button>
+                <div class="ddmContent">
+                    <a >My Recipes</a>
+                    <a href="favrecipes.html">Favorite Recipes</a>
+                    <a href="account.html">View Profile</a>
+                    <a href="login.html">Login/Logout</a>
+                    <a href="signup.html">Sign-Up</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="main">
+        <p id="mainSub">SAVED FOR LATER</p>
+        <h1 id="mainTitle">Your Favorited Recipes</h1>
+        <p id="mainDesc">Your go-to meals, all in one place.</p>
+        
+        <div id="searchContainer">
+            <label for="searchBar">Search for a recipe</label>
+            <input type="search" id="searchBar" name="searchBar">
+            <button id="searchButton">Search</button>
+        </div>
+        
+        <div id="quickSearch">
+            <button id="btn1">Pasta</button>
+            <button id="btn2">Chicken</button>
+            <button id="btn3">Rice</button>
+            <button id="btn4">Vegetarian</button>
+            <button id="btn5">No-cook lunch</button>
+        </div>
+
+        <div id="rcpContainer">
+            <div class="recipe">
+                <div class="imgContainer">
+                    <button id="save 1" onclick="toggleFavourite()">
+                        ☆ Saved
+                    </button>
+                    <img class="ph1" src="images/placeholder.png" alt="Placeholder image.">
+                </div>
+                <div class="info">
+                    <h2 id="rcpTitle1">This is a test.</h2>
+                    <p>By Test User - 10 mins - serves 2</p>
+                </div>
+            </div>
+            <div class="recipe">
+                <div class="imgContainer">
+                    <button id="save 2" onclick="toggleFavourite()">
+                        ☆ Saved
+                    </button>
+                    <img class="ph1" src="images/placeholder.png" alt="Placeholder image.">
+                </div>
+                <div class="info">
+                    <h2  id="rcpTitle2">This is a test.</h2>
+                    <p>By Test User - 10 mins - serves 2</p>
+                </div>
+            </div>
+            <div class="recipe">
+                <div class="imgContainer">
+                    <button id="save 3" onclick="toggleFavourite()">
+                        ☆ Saved
+                    </button>
+                    <img class="ph1" src="images/placeholder.png" alt="Placeholder image.">
+                </div>
+                <div class="info">
+                    <h2 id="rcpTitle3">This is a test.</h2>
+                    <p>By Test User - 10 mins - serves 2</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        This is a footer
+    </div>
+    <script src="java/browse.js"></script>
+
+</body>
+</html>

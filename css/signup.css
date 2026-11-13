@@ -261,13 +261,13 @@ body{
     width: 400px;
 }
 
-#eml,#pwrd,#fn,#sn,#dn{
+#eml,#pwrd,#fn,#sn,#dn,#cnfmpwrd{
     display: flex;
     flex-direction: column;
     margin-top: 15px;
 }
 
-#first,#password,#firstname,#surname,#displayname{
+#first,#password,#firstname,#surname,#displayname,#confirmPassword{
     width: 100%;
     padding: 12px 14px;
     font-size: 1rem;
