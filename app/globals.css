@@ -113,8 +113,10 @@ body{
 }
 
 .ddmContent button{
+    background-color: var(--ddm-cont-base);
+    outline: none;
+    border: none;
     float: none;
-    color: var(--ddm-cont-base-text);
     padding-left: 1vw;
     padding-right: 1vw;
     padding-top: 1vw;
@@ -159,13 +161,13 @@ body{
     width: 400px;
 }
 
-#eml,#pwrd{
+#eml,#pwrd,#fn,#dn{
     display: flex;
     flex-direction: column;
     margin-top: 15px;
 }
 
-#first,#password{
+#first,#password,#username,#fullname{
     width: 100%;
     padding: 12px 14px;
     font-size: 1rem;
@@ -190,4 +192,23 @@ body{
 }
 #crelnk{
     color: #D9653B
+}
+
+#nfMain{
+    background: var(--base-color);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+#notFound{
+    background: #17231B;
+    color: white;
+    width: 20vw;
+    height: 5vh;
+    font-size: x-large;
+    font-family: 'Times New Roman', Times, serif;
 }

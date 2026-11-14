@@ -42,9 +42,8 @@ export default function Navigation({ session }: { session: Session | null }) {
                         <a>My Recipies</a>
                         <a>Favorite Recipes</a>
                         {session && <Link href="/profile">View Profile</Link>}
-                        {!session && <Link href={'/auth/login'}>Login</Link>}
-                        {!session && <Link href={'/auth/signup'}>Sign-Up</Link>}
-                        {session && <button onClick={handleSignOut}>Sign Out</button>}
+                        {!session && <Link href={'/auth'}>Login</Link>}
+                        {session && <button className="ddmButton" onClick={handleSignOut}>Sign Out</button>}
                 </div>
             </div>
         </div>
