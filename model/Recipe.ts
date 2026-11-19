@@ -2,14 +2,10 @@ import mongoose, { Schema } from "mongoose";
 
 const recipeSchema = new Schema({
 
-    rcpId: {
-        type: Number,
-        required: true,
-        unique: true
-    },
     userId: {
-        type: Number,
-        required: true
+        type: Schema.Types.ObjectId,
+        required: true,
+        index: true
     },
     rcpName: {
         type: String,

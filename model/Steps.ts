@@ -2,20 +2,16 @@ import mongoose, { Schema } from "mongoose";
 
 const stepSchema = new Schema ({
 
-    entryId: {
-        type: Number,
-        require: true,
-        unique: true
-    },
     rcpId: {
-        type: Number,
-        reqire: true
+        type: mongoose.Types.ObjectId,
+        ref: "Recipe",  
+        require: true
     },
-    rcpStepId: {
+    stepNum: {
         type: Number,
         require: true
     },
-    step: {
+    instruction: {
         type: String,
         require: true,
         trim: true
