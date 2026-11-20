@@ -55,7 +55,7 @@
         <p id="mainDesc">From a quick lunch to a cupboard-only dinner, find a recipe that fits student life.</p>
         
         <div id="searchContainer">
-            <label for="searchBar">Search for a recipe</label>
+            <label for="searchBar" id="searchText">Search for a recipe</label>
             <input type="search" id="searchBar" name="searchBar">
             <button id="searchButton">Search</button>
         </div>
@@ -67,6 +67,20 @@
             <button id="btn3">Rice</button>
             <button id="btn4">Vegetarian</button>
             <button id="btn5">No-cook lunch</button>
+        </div>
+
+        <div id="filters">
+            <div class="filterDDM">
+                <button onclick="myFunction()" id="dietFilterBtn">Dietary Needs</button>
+                <div id="dietPrefFilter" class="filterDDM-content">
+                    <input type="text" placeholder="Search.." id="dietPrefInput" onkeyup="filterFunction()">
+                    <a>Vegetarian</a>
+                    <a>Vegan</a>
+                    <a>Halal</a>
+                    <a>Gluten-free</a>
+                    <a>Dairy-free</a>
+                </div>
+            </div>
         </div>
 
         <div id="rcpContainer">

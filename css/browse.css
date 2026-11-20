@@ -14,6 +14,10 @@
     --ddm-cont-base-text: #000000;
     --ddm-cont-hover-text: #FFFFFF;
     --ddm-cont-hover: #c43d0c;
+
+    --filter-ddm-bnt: #2c613d;
+    --filter-ddm-btn-hover: #1d4a2b;
+    --filter-ddm-cont-hover: #bfbaae;
 }
 
 .darkmode{
@@ -303,6 +307,60 @@ body{
     color: var(--footer-text-color);
 }
 
-/* @media only screen and (max-width: 750px){
+#filters{
+    display: none;
+}
 
-} */
+#dietFilterBtn{
+    background-color: var(--filter-ddm-bnt);
+    color: var(--footer-text-color);
+    padding: 16px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+#dietFilterBtn:hover, #dietFilterBtn:focus{
+    background-color: var(--filter-ddm-btn-hover);
+}
+
+#dietPrefInput{
+
+    font-size: 16px;
+    padding: 14px 20px 12px 14px;
+    border: none;
+    border-bottom: 1px solid #000000;
+}
+
+#dietPrefInput{
+    outline: 3px solid #000000
+}
+
+.filterDDM{
+    position: relative;
+    display: inline-block;
+}
+
+.filterDDM-content{
+    display: none;
+    position: absolute;
+    background-color: var(--base-color);
+    min-width: 230px;
+    border: 1px solid #000000;
+    z-index: 1;
+}
+
+.filterDDM-content a{
+    color: var(--ddm-cont-base-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.filterDDM-content a:hover{
+    background-color: var(--filter-ddm-cont-hover);
+}
+
+.show{
+    display: block;
+}
