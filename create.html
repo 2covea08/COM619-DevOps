@@ -147,15 +147,20 @@
             <h2 class="sectTitle">Show them how it’s done.</h2>
             <p class="sectDesc">One action at a time. Include timings, heat levels and how to know it’s ready.</p>
             <div id="stage4">
-                <label for="ingList">
-                    <pre>
-                        Example:
-                        Step 1: Get the water going
-                        Boil the kettle. Pour the hot water into a saucepan and bring back to the boil on the hob.
-                        Add a pinch of salt. While it heats, peel and finely chop the garlic.
-                    </pre>
-                </label>
-                <textarea id="ingList" name="ingList" rows="10" cols="70"></textarea>
+                <pre>
+                    Example:
+                    Boil the kettle. Pour the hot water into a saucepan and bring back to the boil on the hob.
+                    Add a pinch of salt. While it heats, peel and finely chop the garlic.
+                </pre>
+                <div id="stepsContainer">
+                    <h3>Step #</h3>
+                    <div id="stpImgContainer">
+                        <img class="ph" src="images/placeholder.png" alt="Placeholder image.">
+                    </div>
+                    <button>Upload Image</button>
+                    <textarea class="step" name="step"></textarea>
+                </div>
+                <button id="addStp">Add Step</button>
             </div>
         </div>
 
