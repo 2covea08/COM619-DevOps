@@ -1,10 +1,21 @@
 # COM619-DevOps
-## Front End - Zac & Ethan
-## Back End - Layne & Ash
+## Contributors
+- Ethan Bartlett - Frontend Developer
+- Zac Coles - Frontend Developer
+- Layne Cleary - Testing
+- Ash Coventry - Fullstack Developer
 
-## To-Do List
-Figma prototype - All<br>
-Create database - Zac
-- User information table
-- Recipes table - inc likes & favs
-- Comments table linked to Recipes table
+<ins>Deployed Version</ins>
+
+***Add deployed version when ready***
+
+## Introduction (*short overview of project and outcomes*)
+
+
+## Project Management (*Justify proj management/decisions (trello board)*)
+
+
+## DevOps Workflow (*Justify DevOps workflow followed*)
+
+
+## Reflection/Future Work (*Honest, reflective account of overall process*)
