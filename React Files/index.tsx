@@ -38,8 +38,8 @@ export default function Index() {
                 </div>
             </div>
             <div id="searchContainer">
-                <label htmlFor="searchBar">Search for a recipe</label>
-                <input type="search" id="searchBar" name="searchBar"></input>
+                <label htmlFor="searchBar" id="searchText">Search for a recipe</label>
+                <input type="search" id="searchBar" name="searchBar" value={query} onChange={(e) => setQuery(e.target.value)}></input>
                 <button id="searchButton">Search</button>
             </div>
             <div id="searcResults"></div>
