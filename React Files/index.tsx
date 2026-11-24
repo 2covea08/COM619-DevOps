@@ -3,6 +3,8 @@ import { useState } from "react";
 import { ReactFormState } from "react-dom/client";
 
 export default function Index() {
+    const [search, setSearch] = useState("");
+    
     return (
         <div id="main">
             <p id="mainSub">Campus Favorites</p>
@@ -39,7 +41,7 @@ export default function Index() {
             </div>
             <div id="searchContainer">
                 <label htmlFor="searchBar" id="searchText">Search for a recipe</label>
-                <input type="search" id="searchBar" name="searchBar" value={query} onChange={(e) => setQuery(e.target.value)}></input>
+                <input type="search" id="searchBar" name="searchBar" value={search} onChange={(e) => setSearch(e.target.value)}></input>
                 <button id="searchButton">Search</button>
             </div>
             <div id="searcResults"></div>

@@ -12,8 +12,6 @@ export default function Browse() {
     const [rcpTitle, setRcpTitle] = useState("");
     const [rcpDesc, setRcpDesc] = useState("");
 
-    const [dietary, setDietary] = useState({});
-
     const [vegetarian , setVegetarian] = useState(false);
     const [vegan , setVegan ] = useState(false);
     const [halal , setHalal ] = useState(false);
@@ -27,10 +25,6 @@ export default function Browse() {
     const [ingredients, setingredients] = useState("");
 
     const [agreement, setSetAgreement] = useState(false);
-
-
-
-
 
     return(
         <div id="main">
