@@ -9,35 +9,26 @@ import { ReactFormState } from "react-dom/client";
 // https://react.dev/reference/react-dom/components/input
 
 export default function Browse() {
-    function handleSubmit(e) {
-        e.preventDefault();
-        const form = e.target;
-        const formData = new FormData(form);
-        fetch('/an-api', {method: form.method, body: formData});
-        const formJson = Object.fromEntries(formData.entries());
-        console.log(formData)
-    }
-    
-    const handleChange = (e) => {
-        const target = e.target;
-        const value = target.type === 'checkbox' ? target.checked : target.value;
-        const name = target.name;
-        setDietary(values => ({...values, [name]: value}));
-        setAgreement(values => ({...values, [name]: value}));
-    }
-
     const [rcpTitle, setRcpTitle] = useState("");
     const [rcpDesc, setRcpDesc] = useState("");
 
-    const[dietary, setDietary] = useState({});
+    const [dietary, setDietary] = useState({});
+
+    const [vegetarian , setVegetarian] = useState(false);
+    const [vegan , setVegan ] = useState(false);
+    const [halal , setHalal ] = useState(false);
+    const [glutenfree, setGlutenFree] = useState(false);
+    const [dairyfree, setDairyFree] = useState(false);
 
     const [prepTime, setPrepTime] = useState("");
     const [cookTime, setCookTime] = useState("");
     const [servings, setServings] = useState("");
-    const [allergens, setSllergens] = useState("" | null);
+    const [allergens, setAllergens] = useState<string | null>(null);
     const [ingredients, setingredients] = useState("");
 
-    const [agreement, setAgreement] = useState({})
+    const [agreement, setSetAgreement] = useState(false);
+
+
 
 
 
@@ -86,15 +77,15 @@ export default function Browse() {
                     <div id="diet">
                         <h4>Dietary Infromation - Select All That Apply</h4>
                         <div id="dietTick">
-                            <input type="checkbox" name="vegitarian" defaultChecked={false} checked={dietary.vegitarian} onChange={handleChange}></input>
+                            <input type="checkbox" id="dp1" name="dp1" checked={vegetarian} onChange={(e) => setVegetarian(e.target.checked)}></input>
                             <label htmlFor="dp1">Vegetarian</label>
-                            <input type="checkbox" name="vegan" defaultChecked={false} checked={dietary.vegan} onChange={handleChange}></input>
+                            <input type="checkbox" id="dp2" name="dp2" checked={vegan} onChange={(e) => setVegan(e.target.checked)}></input>
                             <label htmlFor="dp2">Vegan</label>
-                            <input type="checkbox" name="halal" defaultChecked={false} checked={dietary.halal} onChange={handleChange}></input>
+                            <input type="checkbox" id="dp3" name="dp3" checked={halal} onChange={(e) => setHalal(e.target.checked)}></input>
                             <label htmlFor="dp3">Halal</label>
-                            <input type="checkbox" name="glutenfree" defaultChecked={false} checked={dietary.glutenfree} onChange={handleChange}></input>
+                            <input type="checkbox" id="dp4" name="dp4" checked={glutenfree} onChange={(e) => setGlutenFree(e.target.checked)}></input>
                             <label htmlFor="dp4">Gluten-free</label>
-                            <input type="checkbox" name="dairyfree" defaultChecked={false} checked={dietary.dairyfree} onChange={handleChange}></input>
+                            <input type="checkbox" id="dp5" name="dp5" checked={dairyfree} onChange={(e) => setDairyFree(e.target.checked)}></input>
                             <label htmlFor="dp5">Dairy-free</label>
                         </div>
                     </div>
@@ -114,7 +105,7 @@ export default function Browse() {
                     </div>
                     <div id="allergen">
                         <label htmlFor="allerIn">Allergens & dietary notes</label> 
-                        <input type="text" id="allerIn" name="allerIn" value={allergens} onChange={(e) => setSllergens(e.target.value)}></input>
+                        <input type="text" id="allerIn" name="allerIn" value={allergens ?? ""} onChange={(e) => setAllergens(e.target.value)}></input>
                     </div>
                 </div>
             </div>
@@ -131,7 +122,7 @@ export default function Browse() {
                             clove of Garlic, finely chopped
                         </pre>
                     </label>
-                    <textarea id="ingList" name="ingList" rows="10" cols="70" value={ingredients} onChange={(e) => setingredients(e.target.value)}></textarea>
+                    <textarea id="ingList" name="ingList" rows={10} cols={70} value={ingredients} onChange={(e) => setingredients(e.target.value)}></textarea>
                 </div>
             </div>
 
@@ -162,7 +153,7 @@ export default function Browse() {
                 <h2 className="sectTitle">Your next meal could be someone’s favourite.</h2>
                 <p className="sectDesc">Give it a final read, then share it with the Student Bites community.</p>
                 <div id="stage5">
-                    <input type="checkbox" name="t&c" checked={agreement.agreed} onChange={handleChange}></input>
+                    <input type="checkbox" id="t&c" name="t&c" checked={agreement} onChange={(e) => setSetAgreement(e.target.checked)}></input>
                     <label htmlFor="t&c">This is my recipe and photo. I’ve checked the ingredients, allergens and cooking instructions, and agree to the community guidelines.</label>
                     <p>Not quite ready? Your draft stays private.</p>
                     <div id="s5buttons">
