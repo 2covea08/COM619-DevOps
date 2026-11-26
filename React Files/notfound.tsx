@@ -13,6 +13,6 @@ export default function NotFound() {
             <div id="nfButton">
                 <button id="notFound"><a href="index.html">Return Home</a></button>
             </div>
-    </div>
+        </div>
     )
 }
