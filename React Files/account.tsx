@@ -20,7 +20,11 @@ export default function Account() {
     const [hob , setHob] = useState(false);
     const [microwave , setMicrowave] = useState(false);
     const [oven , setOven] = useState(false);
-    const [blender, setBlender] = useState(false);  
+    const [blender, setBlender] = useState(false);
+
+    const [prs , setPrs] = useState(false);
+    const [emails , setEmails] = useState(false);
+    const [activity, setActivity] = useState(false);  
 
     return(
         <div id="main">
@@ -84,7 +88,6 @@ export default function Account() {
                                 <input type="text" id="emailIn" name="emailIn" value={email} onChange={(e) => setEmail(e.target.value)}></input>
                                 <p>Your email stays private</p>
                             </div>
-                            
                         </div>
                         
                         <div id="bio">
@@ -111,27 +114,28 @@ export default function Account() {
                     <div id="setLeft">
                         <div id="diet">
                             <h3>Dietary preferences</h3>
-                            <input type="checkbox" id="dp1" name="dp1" value="vegetarian"></input>
-                            <label htmlFor="dp1">Vegetarian</label>
-                            <input type="checkbox" id="dp2" name="dp2" value="vegan"></input>
-                            <label htmlFor="dp2">Vegan</label>
-                            <input type="checkbox" id="dp3" name="dp3" value="halal"></input>
-                            <label htmlFor="dp3">Halal</label>
-                            <input type="checkbox" id="dp4" name="dp4" value="gf"></input>
-                            <label htmlFor="dp4">Gluten-free</label>
-                            <input type="checkbox" id="dp5" name="dp5" value="df"></input>
-                            <label htmlFor="dp5">Dairy-free</label>
+                            <input type="checkbox" id="vegetarian" name="vegetarian" checked={vegetarian} onChange={(e) => setVegetarian(e.target.checked)}></input>
+                            <label htmlFor="vegetarian">Vegetarian</label>
+                            <input type="checkbox" id="vegan" name="vegan" checked={vegan} onChange={(e) => setVegan(e.target.checked)}></input>
+                            <label htmlFor="vegan">Vegan</label>
+                            <input type="checkbox" id="halal" name="halal" checked={halal} onChange={(e) => setHalal(e.target.checked)}></input>
+                            <label htmlFor="halal">Halal</label>
+                            <input type="checkbox" id="glutenfree" name="glutenfree" checked={glutenfree} onChange={(e) => setGlutenFree(e.target.checked)}></input>
+                            <label htmlFor="glutenfree">Gluten-free</label>
+                            <input type="checkbox" id="dairyfree" name="dairyfree" checked={dairyfree} onChange={(e) => setDairyFree(e.target.checked)}></input>
+                            <label htmlFor="dairyfree">Dairy-free</label>
                         </div>
+
                         <div id="kitchen">
                             <h3>Kitchen access</h3>
-                            <input type="checkbox" id="ka1" name="ka1" value="hob"></input>
-                            <label htmlFor="ka1">Hob</label>
-                            <input type="checkbox" id="ka2" name="ka2" value="microwave"></input>
-                            <label htmlFor="ka2">Microwave</label>
-                            <input type="checkbox" id="ka3" name="ka3" value="oven"></input>
-                            <label htmlFor="ka3">Oven</label>
-                            <input type="checkbox" id="ka4" name="ka4" value="blender"></input>
-                            <label htmlFor="ka4">Blender</label>
+                            <input type="checkbox" id="hob" name="hob" checked={hob} onChange={(e) => setHob(e.target.checked)}></input>
+                            <label htmlFor="hob">Hob</label>
+                            <input type="checkbox" id="microwave" name="microwave" checked={microwave} onChange={(e) => setMicrowave(e.target.checked)}></input>
+                            <label htmlFor="microwave">Microwave</label>
+                            <input type="checkbox" id="oven" name="oven" checked={oven} onChange={(e) => setOven(e.target.checked)}></input>
+                            <label htmlFor="oven">Oven</label>
+                            <input type="checkbox" id="blender" name="blender" checked={blender} onChange={(e) => setBlender(e.target.checked)}></input>
+                            <label htmlFor="blender">Blender</label>
                         </div>
                     </div>
 
@@ -140,25 +144,29 @@ export default function Account() {
                         <div className="d-u">
                             <div id="prsText">
                                 <h4>Personalised recipe suggestions</h4>
-                                <input type="checkbox" id="prs" name="prs" value="prs"></input>
+                                <input type="checkbox" id="prs" name="prs" checked={prs} onChange={(e) => setPrs(e.target.checked)}></input>
                                 <label htmlFor="prs">Use your saves and preferences to improve recommendations.</label>
                             </div>
                         </div>
                         <div className="d-u">
                             <div id="weeklyEmail">
                                 <h4>Weekly student recipe email</h4>
-                                <input type="checkbox" id="wkEmail" name="wkEmail" value="wkEmail"></input>
-                                <label htmlFor="wkEmail">A useful Sunday recipe, campus tips and seasonal ideas.</label>
+                                <input type="checkbox" id="emails" name="emails" checked={emails} onChange={(e) => setEmails(e.target.checked)}></input>
+                                <label htmlFor="emails">A useful Sunday recipe, campus tips and seasonal ideas.</label>
                             </div>
                         </div>
                         <div className="d-u">
                             <div id="recipeActivity">
                                 <h4>Recipe activity</h4>
-                                <input type="checkbox" id="rcpActivity" name="rcpActivity" value="rcpActivity"></input>
-                                <label htmlFor="rcpActivity">Email me when someone saves or comments on my recipe.</label>
+                                <input type="checkbox" id="activity" name="activity" checked={activity} onChange={(e) => setActivity(e.target.checked)}></input>
+                                <label htmlFor="activity">Email me when someone saves or comments on my recipe.</label>
                             </div>
                         </div>
                     </div>
+
+                        const [prs , setPrs] = useState(false);
+                        const [emails , setEmails] = useState(false);
+                        const [activity, setActivity] = useState(false);  
 
                     <div id="prefSave">
                         <button id="savePreferences">Save preferences</button>

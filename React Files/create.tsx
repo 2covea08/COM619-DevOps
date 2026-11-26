@@ -71,16 +71,16 @@ export default function Browse() {
                     <div id="diet">
                         <h4>Dietary Infromation - Select All That Apply</h4>
                         <div id="dietTick">
-                            <input type="checkbox" id="dp1" name="dp1" checked={vegetarian} onChange={(e) => setVegetarian(e.target.checked)}></input>
-                            <label htmlFor="dp1">Vegetarian</label>
-                            <input type="checkbox" id="dp2" name="dp2" checked={vegan} onChange={(e) => setVegan(e.target.checked)}></input>
-                            <label htmlFor="dp2">Vegan</label>
-                            <input type="checkbox" id="dp3" name="dp3" checked={halal} onChange={(e) => setHalal(e.target.checked)}></input>
-                            <label htmlFor="dp3">Halal</label>
-                            <input type="checkbox" id="dp4" name="dp4" checked={glutenfree} onChange={(e) => setGlutenFree(e.target.checked)}></input>
-                            <label htmlFor="dp4">Gluten-free</label>
-                            <input type="checkbox" id="dp5" name="dp5" checked={dairyfree} onChange={(e) => setDairyFree(e.target.checked)}></input>
-                            <label htmlFor="dp5">Dairy-free</label>
+                            <input type="checkbox" id="vegetarian" name="vegetarian" checked={vegetarian} onChange={(e) => setVegetarian(e.target.checked)}></input>
+                            <label htmlFor="vegetarian">Vegetarian</label>
+                            <input type="checkbox" id="vegan" name="vegan" checked={vegan} onChange={(e) => setVegan(e.target.checked)}></input>
+                            <label htmlFor="vegan">Vegan</label>
+                            <input type="checkbox" id="halal" name="halal" checked={halal} onChange={(e) => setHalal(e.target.checked)}></input>
+                            <label htmlFor="halal">Halal</label>
+                            <input type="checkbox" id="glutenfree" name="glutenfree" checked={glutenfree} onChange={(e) => setGlutenFree(e.target.checked)}></input>
+                            <label htmlFor="glutenfree">Gluten-free</label>
+                            <input type="checkbox" id="dairyfree" name="dairyfree" checked={dairyfree} onChange={(e) => setDairyFree(e.target.checked)}></input>
+                            <label htmlFor="dairyfree">Dairy-free</label>
                         </div>
                     </div>
                     <div id="stats">
