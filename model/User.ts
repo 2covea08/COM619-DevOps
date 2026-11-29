@@ -2,34 +2,13 @@ import mongoose, { Schema } from "mongoose"
 
 const userSchema = new Schema ({
     userId: {
-        type: Number,
+        type: mongoose.Types.ObjectId,
         required: true,
-        unique: true
+        index: true
     },
-    fName: {
+    pImage: {
         type: String,
-        required: true,
         trim: true
-    },
-    sName: {
-        type: String,
-        required: true,
-        trim: true
-    },
-    dispName: {
-        type: String,
-        required: true,
-        trim: true
-    },
-    email: {
-        type: String,
-        required: true,
-        trim: true,
-        unique: true
-    },
-    pword: {
-        type: String,
-        required: true
     },
     bio: {
         type: String,

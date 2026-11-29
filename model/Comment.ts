@@ -2,17 +2,13 @@ import mongoose, { Schema } from "mongoose";
 
 const commentSchema = new Schema ({
 
-    commentId: {
-        type: Number,
-        required: true,
-        unique: true
-    },
     userId: {
-        type: Number,
+        type: mongoose.Types.ObjectId,
         required: true
     },
     rcpId: {
-        type: Number,
+        type: mongoose.Types.ObjectId,
+        ref: 'Recipe',
         required: true
     },
     comment: {
