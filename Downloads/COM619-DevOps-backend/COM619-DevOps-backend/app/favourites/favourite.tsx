@@ -1,5 +1,7 @@
 'use client';
 
+
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
@@ -26,6 +28,30 @@ type Status = 'loading' | 'success' | 'error';
 
 const FAVOURITES_ENDPOINT = '/api/recipe/favourite';
 const QUICK_SEARCHES = ['Pasta', 'Chicken', 'Rice', 'Vegetarian', 'No-cook lunch'];
+
+
+function Thumbnail({
+  alt
+}: {
+  publicId?: string;
+  alt: string;
+}) {
+  return (
+    <img
+      className="ph1"
+      src="/SB_Logo_2.png"
+      alt={alt}
+      width={400}
+      height={300}
+      style={{
+        objectFit: "contain",
+        width: "100%",
+        height: "300px"
+      }}
+    />
+  );
+}
+
 
 export default function FavouritesPage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -147,7 +173,7 @@ export default function FavouritesPage() {
           {visibleRecipes.map((recipe) => (
             <div className="recipe" key={recipe._id}>
               <div className="imgContainer">
-                <img className="ph1" src="/images/placeholder.png" alt={recipe.rcpName} />
+                <Thumbnail publicId="betterauth-test2" alt="Test image 2" />
               </div>
               <div className="info">
                 <button onClick={() => toggleFavourite(recipe._id)}>☆ Saved</button>
