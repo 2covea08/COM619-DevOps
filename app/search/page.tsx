@@ -25,17 +25,20 @@ export default function Search() {
     const [recipe, setRecipe] = useState<Recipe | null>(null);
     const [error, setError] = useState("");
 
-    const searchHandler = async (recipeId: string = query) => {
+    const searchHandler = async () => {
         setError("");
         setRecipe(null);
         try{
-            const response = await fetch(`/api/recipe?rcpId=${encodeURIComponent(recipeId.trim())}`)
+            const response = await fetch(`/api/recipe?rcpId=${encodeURIComponent(query.trim())}`)
             const data = await response.json()
 
             if (!response.ok || data.message) {
                 setError(data.message || "Something went wrong.");
                 return
             }
+
+            setRecipe(data.result);
+
         } catch(err) {
             setError("Failed to connect to the server.")
         }
@@ -68,7 +71,7 @@ export default function Search() {
                         <a>Dairy-free</a>
                     </div>
                 </div>
-            </div> */}            
+            </div> */}
             
             <div id="searchContainer">
                 <label htmlFor="searchBar" id="searchText">Search for a recipe</label>
@@ -79,7 +82,7 @@ export default function Search() {
             {recipe && (
                 <div id="resultsContainer">
                     <h2>{recipe.rcpName}</h2>
-                    <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} - Servings: {recipe.servings}</p>
+                    <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} mins - Servings: {recipe.servings}</p>
                 </div>
             )}
             
