@@ -76,8 +76,6 @@ export default function Search() {
                 <button id="searchButton" onClick={() => searchHandler()}>Search</button>
             </div>
 
-            {error && <p>{error}</p>}
-
             {recipe && (
                 <div id="resultsContainer">
                     <h2>{recipe.rcpName}</h2>
@@ -85,6 +83,7 @@ export default function Search() {
                 </div>
             )}
             
+            {error && <p>{error}</p>}
 
         </div>
     )
