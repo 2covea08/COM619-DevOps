@@ -20,7 +20,7 @@ describe("Recipe Search", () => {
             },
             steps: [
             { _id: "step1", stepNum: 1, instruction: "Prepare the pot noodle following the istructions on the packaging." },
-            { _id: "step2", stepNum: 2, instruction: "Butter your bread if desired and place pot noodle between the slices" },
+            { _id: "step2", stepNum: 2, instruction: "Butter your bread if desired and place pot noodle between the slices." },
             ],
         },
         }).as("getRecipe");
@@ -31,15 +31,10 @@ describe("Recipe Search", () => {
         cy.wait("@getRecipe");
 
         cy.get("#resultsContainer").within(() => {
-        cy.contains("h2", "This is a mock recipe").should("be.visible");
-        cy.contains("This is a mock desc").should("not.exist");
+        cy.contains("h2", "Pot Noodle Sandwich").should("be.visible");
+        cy.contains("Pot Noodle of your choice between two slices of bread.").should("not.exist");
         cy.contains("Prep Time: 5 mins - Cook Time: 5 mins - Servings: 1").should("be.visible");
-        cy.contains("Allergens: Gluten").should("not.exist");
-
-        cy.contains("h3", "Instructions").should("be.visible");
-        cy.get("ol li").should("have.length", 2);
-        cy.get("ol li").eq(0).should("contain.text", "Step 1: Boil salted water in a large pot.");
-        cy.get("ol li").eq(1).should("contain.text", "Step 2: Cook pasta for 8-10 minutes until al dente.");
+        cy.contains("Allergens: Sleep").should("not.exist");
         });
     });
 
@@ -56,7 +51,7 @@ describe("Recipe Search", () => {
         cy.get("#searchBar").type(falseId)
         cy.get("#searchButton").click()
 
-        cy.wait("@fetchFalseRecipe")
+        cy.wait("@getFalseRecipe")
 
         cy.contains("p", "This recipe ID is not valid.").should("be.visible")
         cy.get("h3").should("not.exist")

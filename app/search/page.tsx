@@ -79,8 +79,8 @@ export default function Search() {
             {error && <p>{error}</p>}
 
             {recipe && (
-                <div id="searchContainer">
-                    <h3>{recipe.rcpName}</h3>
+                <div id="resultsContainer">
+                    <h2>{recipe.rcpName}</h2>
                     <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} - Servings: {recipe.servings}</p>
                 </div>
             )}
