@@ -1,0 +1,10 @@
+- name: Start server
+  run: |
+    npm run dev &
+    sleep 15
+
+- name: Show running processes
+  run: ps aux
+
+- name: Check localhost
+  run: curl http://localhost:3000
