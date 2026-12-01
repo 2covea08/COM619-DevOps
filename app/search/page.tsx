@@ -22,14 +22,14 @@ interface Recipe {
 
 export default function Search() {
     const [query, setQuery] = useState("");
-    const [recipe, setRecipe] = useState<Recipe | null>(null);
+    const [recipes, setRecipes] = useState<Recipe[]>([]);
     const [error, setError] = useState("");
 
     const searchHandler = async () => {
         setError("");
-        setRecipe(null);
+        setRecipes([]);
         try{
-            const response = await fetch(`/api/recipe?rcpId=${encodeURIComponent(query.trim())}`)
+            const response = await fetch(`/api/recipe/search?query=${encodeURIComponent(query.trim())}`)
             const data = await response.json()
 
             if (!response.ok || data.message) {
@@ -37,7 +37,7 @@ export default function Search() {
                 return
             }
 
-            setRecipe(data.result);
+            setRecipes(data.result);
 
         } catch(err) {
             setError("Failed to connect to the server.")
@@ -79,10 +79,14 @@ export default function Search() {
                 <button id="searchButton" onClick={() => searchHandler()}>Search</button>
             </div>
 
-            {recipe && (
+            {Array.isArray(recipes) && recipes.length > 0 && (
                 <div id="resultsContainer">
-                    <h2>{recipe.rcpName}</h2>
-                    <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} mins - Servings: {recipe.servings}</p>
+                    {recipes.map((recipe) => (
+                        <div key={recipe._id} className="recipeCard">
+                            <h2>{recipe.rcpName}</h2>
+                            <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} mins - Servings: {recipe.servings}</p>
+                        </div>
+                    ))}
                 </div>
             )}
             
