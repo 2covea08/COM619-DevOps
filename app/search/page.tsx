@@ -34,7 +34,7 @@ export default function Search() {
             console.log(data)
 
             if (!response.ok) {
-                setError(data.message || "Something went wrong.");
+                setError(data.message || "No recipes found.");
                 return
             }
 
@@ -58,9 +58,9 @@ export default function Search() {
                 <button id="btn3">Rice</button>
                 <button id="btn4">Vegetarian</button>
                 <button id="btn5">No-cook lunch</button>
-            </div> */}
+            </div>
 
-            {/* <div id="filters">
+            <div id="filters">
                 <div className="filterDDM">
                     <button onClick="myFunction()" id="dietFilterBtn">Dietary Needs</button>
                     <div id="dietPrefFilter" className="filterDDM-content">
