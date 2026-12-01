@@ -31,13 +31,14 @@ export default function Search() {
         try{
             const response = await fetch(`/api/recipe/search?query=${encodeURIComponent(query.trim())}`)
             const data = await response.json()
+            console.log(data)
 
-            if (!response.ok || data.message) {
+            if (!response.ok) {
                 setError(data.message || "Something went wrong.");
                 return
             }
 
-            setRecipes(data.result);
+            setRecipes(Array.isArray(data) ? data :data.results ?? data.results ?? []);
 
         } catch(err) {
             setError("Failed to connect to the server.")
