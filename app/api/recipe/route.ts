@@ -79,7 +79,7 @@ export async function GET(request: NextRequest) {
         };
 
         const result = await Recipe.findOne({ _id: params });
-        if (result.length === 0) {
+        if (!result) {
             return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
         };
 
@@ -87,4 +87,94 @@ export async function GET(request: NextRequest) {
     } catch (err) {
         return NextResponse.json({message: "Internal Server Error"}, {status: 500})
     };
+};
+
+export async function DELETE(request: NextRequest) {
+    try {
+        await dbConnect();
+
+        const params = request.nextUrl.searchParams.get('rcpId');
+        if(!params) {
+            return NextResponse.json({message: "No recipe specified"}, {status: 404})
+        } else if (!mongoose.isValidObjectId(params)) {
+            return NextResponse.json({message: "Invalid Recipe ID"})
+        };
+
+        const session = await auth.api.getSession();
+        if (!session) {
+            return NextResponse.json({message: "Unauthorized"})
+        };
+
+        const result = await Recipe.findOne({ _id: params});
+        const userId = session.user.id;
+        if (!result) {
+            return NextResponse.json({message: "Recipe not found"}, {status: 404})
+        } else if (result.userId.toString() != userId) {
+            return NextResponse.json({message: "Cannot delete recipe: Unauthorized"})
+        };
+
+        const recipe = await Recipe.deleteOne({
+            _id: params,
+            userId: userId
+        });
+        if (recipe.deletedCount === 0) {
+            return NextResponse.json({message: "Recipe not found"}, {status: 404})
+        }; 
+
+        return NextResponse.json({message: "Recipe deleted successfully!"}, {status: 200});
+
+    } catch (err) {
+        console.log(err)
+        return NextResponse.json({message: "Internal Server Error"}, {status: 500});
+}};
+
+export async function PATCH(request: NextRequest) {
+    try {
+        await dbConnect();
+
+        const session = await auth.api.getSession({headers: await headers()});
+        if (!session) {
+            return NextResponse.json({message: "Unauthorized"}, {status: 401})
+        };
+
+        const data = await request.json();
+        const { rcpId, ...updates } = data
+        
+        if (!rcpId || !mongoose.isValidObjectId(rcpId)) {
+            return NextResponse.json(
+                { message: "Invalid Recipe ID" },
+                { status: 400 }
+            );
+        }
+
+        const allowedFields = ["rcpName", "rcpDesc", "vegetarian", "vegan", "halal", "glutenFree", "dairyFree", "prepTime", "cookTime", "servings", "allergens", "ingredients","private"];
+
+        const filtered = Object.fromEntries(
+            Object.entries(updates).filter(([key]) => allowedFields.includes(key)));
+        if (Object.keys(filtered).length == 0) {
+            return NextResponse.json({message: "No fields to update"}, {status: 400})
+        };
+
+        const result = await Recipe.updateOne(
+            {
+                _id: rcpId,
+                userId: session.user.id
+            },
+            {
+                $set: filtered
+            },
+            {
+                runValidators: true
+            }
+        );
+        if (result.matchedCount == 0) {
+            return NextResponse.json({message: "Recipe not found"}, {status: 404})
+        };
+
+        return NextResponse.json({message: "Recipe Updated Successfully!"}, {status: 200});
+
+    } catch (err) {
+        return NextResponse.json({message: "Internal server error"}, {status: 500})
+    };
+    
 };

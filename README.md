@@ -3,14 +3,19 @@
 ## Authentication
 
 **Endpoint**: `/api/auth`
+
 **Description**: Utilises Better Auth to handle authentication, session handling, signup
 
 ## Recipe
 
 **Endpoint**: `/api/recipe`
+
 **Method**: POST
+
 **Authentication Required**: Yes
+
 **Description**: Creates and adds recipe to database, adds steps to database, checks for session information
+
 **Status**: Unfinished currently, need to add all fields as well as ratelimit
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -29,19 +34,41 @@
 | ingredients | string | Yes | Each ingredient in recipe |
 | private | boolean | No (default: false) | Privacy boolean |
 
+**METHOD**: PATCH
+
+**Authentication Required**: Yes
+
+**Description**: Updates recipe from rcpId. Request only requires fields that are being updated.
+
+**Endpoint**: `/api/recipe?rcpId=?`
+
+**Method**: GET, DELETE
+
+**Authentication Required**: No(GET), Yes(DELETE)
+
+**Description**: Get all recipe information from rcpId | Delete recipe
+
+
 ## Search
 
 **Endpoint**: `api/recipe/search?query=`
+
 **Method**: GET
+
 **Authentication Required**: No
+
 **Description**: Finds all recipes in database matching query
+
 **Status**: Needs update to allow filter in search query
 
 ## Favourite
 
 **Endpoint**: `api/recipe/favourite`
+
 **METHOD**: POST, GET
+
 **Authentication Required**: Yes
+
 | Method | Description |
 |---|---|
 | POST | Request contains rcpId, adds to favourites database the userId and rcpId |
@@ -50,24 +77,32 @@
 ## Comment
 
 **Endpoint**: `api/recipe/comment`
+
 **Method**: POST
+
 **Authentication Required**: Yes
+
 **Description**: Send a comment on a specific recipe, limited to 3 per minute
+
 | Parameter | Type | Required | Description |
 |---|---|---|---|
 | rcpId | ObjectID | Yes | rcpId from the database |
 | comment | string | Yes | Comment sent by user (Max: 1000 chars) |
 
 **Endpoint**: `api/recipe/comment?recipe=`
+
 **Method**: GET
+
 **Authentication Required**: No
+
 **Description** Get all comments on specific recipe
  
- 
- 
 **Endpoint**: `api/recipe/comment/[id]`
+
 **Method**: DELETE, PATCH
+
 **Authentication Required**: Yes
+
 | Method | Description |
 |---|---|
 | DELETE | Deletes comment with corresponding ObjectID |
