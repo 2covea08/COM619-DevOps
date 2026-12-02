@@ -11,9 +11,25 @@ export async function GET(request: NextRequest) {
         if (!params) {
             return NextResponse.json({message: "Please provide a search query"}, {status: 404});
         }
-        const query = params.get('query');
+        const query = params.get('query')
+        if (!query) {
+            return NextResponse.json({message: "Please provide a search query"}, {status: 404});
+        };
+
+        const search: any = {
+            rcpName: new RegExp(query, "i")
+        };
+
+        const filters = ["vegan", "glutenFree", "vegetarian", "halal", "dairyFree"];
+
+        filters.forEach((filter) => {
+            const value = params.get(filter);
+
+            if (value !== null) {
+                search[filter] = value == "true";
+            }});
         
-        const result = await Recipe.find({ rcpName: new RegExp(query!, "i") });
+        const result = await Recipe.find(search);
         if (result.length == 0) {
             return NextResponse.json({error: "No results"}, {status: 404});
         } else {
@@ -22,6 +38,6 @@ export async function GET(request: NextRequest) {
 
     }
     catch (error) {
-        alert("Failed to perform search")
+        return NextResponse.json({message: "Internal Server Error", error}, {status: 500})
     }
 }
