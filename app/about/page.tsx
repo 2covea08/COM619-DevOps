@@ -24,6 +24,7 @@ export default function About() {
             {upload && (
                 <div>
                     <p>Uploaded Image: {upload.url}</p>
+                    <p>Public Id: {upload.public_id}</p>
                     <CldImage
                         alt="Image example"
                         src= {upload.public_id}

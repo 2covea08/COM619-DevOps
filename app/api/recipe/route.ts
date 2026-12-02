@@ -19,7 +19,16 @@ export async function POST(request: NextRequest) {
 
         if (!data.steps) {
             return NextResponse.json({message: "Invalid step information"}, {status: 400})
-        } ;
+        } else if (!data.rcpName || !data.ingredients || !data.image) {
+            return NextResponse.json({message: "Missing recipe information required"}, {status: 400})
+        } else if (
+            !data.image ||
+            typeof data.image.url !== "string" ||
+            typeof data.image.publicId !== "string" ||
+            !data.image.url.trim() ||
+            !data.image.publicId.trim()) {
+                return NextResponse.json({ message: "Invalid image information" }, { status: 400 });
+            };
 
         let confirm: InstanceType<typeof Recipe>;
 
@@ -28,6 +37,10 @@ export async function POST(request: NextRequest) {
             userId: new mongoose.Types.ObjectId(session.user.id),
             rcpName: data.rcpName,
             rcpDesc: data.rcpDesc,
+            image: {
+                url: data.image.url,
+                publicId: data.image.public_id
+            },
             vegetarian: data.vegetarian! || false,
             vegan: data.vegan! || false,
             halal: data.halal! || false,
@@ -147,7 +160,7 @@ export async function PATCH(request: NextRequest) {
             );
         }
 
-        const allowedFields = ["rcpName", "rcpDesc", "vegetarian", "vegan", "halal", "glutenFree", "dairyFree", "prepTime", "cookTime", "servings", "allergens", "ingredients","private"];
+        const allowedFields = ["rcpName", "rcpDesc", "vegetarian", "vegan", "halal", "glutenFree", "dairyFree", "prepTime", "cookTime", "servings", "allergens", "ingredients","private", "image"];
 
         const filtered = Object.fromEntries(
             Object.entries(updates).filter(([key]) => allowedFields.includes(key)));
@@ -174,7 +187,7 @@ export async function PATCH(request: NextRequest) {
         return NextResponse.json({message: "Recipe Updated Successfully!"}, {status: 200});
 
     } catch (err) {
-        return NextResponse.json({message: "Internal server error"}, {status: 500})
+        return NextResponse.json({message: "Internal server error", err}, {status: 500})
     };
     
 };
