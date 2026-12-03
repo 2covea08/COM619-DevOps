@@ -25,10 +25,10 @@ export default function Index() {
     const [random, setRandom] = useState<Recipe[]>([])
     const [load, setLoad] = useState(true)
 
-    async function getRandom() {
+    async function getPopular() {
         try {
-            setLoad(true)
-            const results = await fetch(`/api/recipe/random`)
+            setLoad(false)
+            const results = await fetch(`/api/recipe/popular?qty=3`)
             if (!results.ok) throw new Error ("Failed to request random recipes.")
             const data: Recipe[] = await results.json()
             setRandom(data)
@@ -39,9 +39,11 @@ export default function Index() {
         }
     }
 
+    // getPopular()
+
     useEffect(() => {
-        getRandom()
-    })
+        getPopular()
+    }, [])
     
     return (
         <div id="main">
