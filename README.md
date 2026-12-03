@@ -2,7 +2,7 @@
 ## Contributors
 - Ethan Bartlett - Frontend Developer
 - Zac Coles - Frontend Developer
-- Layne Cleary - Testing
+- Layne Cleary - Writing the report
 - Ash Coventry - Fullstack Developer
 
 <ins>Deployed Version</ins>
@@ -13,7 +13,7 @@
 
 
 ## Project Management (*Justify proj management/decisions (trello board)*)
-
+![Initial Trello Board](pictures/initial_trello.png)
 
 ## DevOps Workflow (*Justify DevOps workflow followed*)
 
