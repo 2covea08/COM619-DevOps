@@ -1,4 +1,5 @@
 "use client";
+import { resumePluginState } from "next/dist/build/build-context";
 import { useState } from "react";
 import { ReactFormState } from "react-dom/client";
 
@@ -19,6 +20,67 @@ export default function Browse() {
     const [ingredients, setingredients] = useState("");
 
     const [agreement, setSetAgreement] = useState(false);
+
+    const [steps, setSteps] = useState([{ stepNum: 1, instruction: "" }])
+    const [submitted, setSubmitted] = useState(false)
+
+    const addStepHandler = () => {
+        setSteps([...steps, { stepNum: steps.length + 1, instruction: "" }])
+    }
+
+    const stepChangeHandler = (index: number, value: string) => {
+        const updateSteps = [...steps]
+        updateSteps[index].instruction = value
+        setSteps(updateSteps)
+    }
+
+    const submitHandler = async (isPrivate: boolean) => {
+        if (!isPrivate && !agreement) {
+            alert("Please accept the terms and conditions.")
+            return
+        }
+
+        setSubmitted(true)
+
+        const data = {
+            rcpName: rcpTitle,
+            rcpDesc: rcpDesc,
+            vegetarian,
+            vegan,
+            halal,
+            glutenfree: glutenfree,
+            dairyfree: dairyfree,
+            prepTime: Number(prepTime) || 0,
+            cookTime: Number(cookTime) || 0,
+            servings: Number(servings) || 0,
+            allergens: allergens,
+            ingredients: ingredients,
+            private: isPrivate,
+            steps: steps
+        }
+
+        try {
+            const response = await fetch(`/api/recipes`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+
+            const result = await response.json()
+
+            if (!response.ok) {
+                throw new Error(result.message || "Failed to POST.")
+            }
+
+            alert(result.message)
+        } catch(error: any) {
+            console.error("POST error: ", error)
+        } finally {
+            setSubmitted(false)
+        }
+    }
 
     return(
         <div id="main">
@@ -125,18 +187,25 @@ export default function Browse() {
                         Add a pinch of salt. While it heats, peel and finely chop the garlic.
                     </pre>
                     <div id="stepsContainer">
-                        <h3>Step #</h3>
-                        <div id="stpImgContainer">
-                            <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
-                        </div>
-                        <button>Upload Image</button>
-                        <textarea className="step" name="step"></textarea>
+                        {steps.map((step, index) => (
+                            <div key={index} className="stepItem">
+                                <h3>Step #</h3>
+                                <div id="stpImgContainer">
+                                    <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
+                                </div>
+                                <button>Upload Image</button>
+                                <textarea className="step" name="step" onChange={(e) => stepChangeHandler(index, e.target.value)}></textarea>
+                            </div>
+                                           
+                        ))}   
                     </div>
-                    <button id="addStp">Add Step</button>
+                    <button type="button" id="addStp" onClick={addStepHandler}>Add Step</button>
                 </div>
             </div>
 
             <div className="section">
+
+
                 <p className="sectSub">5 - Ready to Share</p>
                 <h2 className="sectTitle">Your next meal could be someone’s favourite.</h2>
                 <p className="sectDesc">Give it a final read, then share it with the Student Bites community.</p>
@@ -145,8 +214,20 @@ export default function Browse() {
                     <label htmlFor="t&c">This is my recipe and photo. I’ve checked the ingredients, allergens and cooking instructions, and agree to the community guidelines.</label>
                     <p>Not quite ready? Your draft stays private.</p>
                     <div id="s5buttons">
-                        <button>Save Draft</button>
-                        <button>Publish Recipe</button>
+                        <button 
+                            type="button" 
+                            disabled={submitted} 
+                            onClick={() => submitHandler(true)}
+                        >
+                            Save Draft
+                        </button>
+                        <button 
+                            type="button" 
+                            disabled={submitted} 
+                            onClick={() => submitHandler(false)}
+                        >
+                            {submitted ? "Saving..." : "Publish Recipe"}
+                        </button>
                     </div>
                 </div>
             </div>
