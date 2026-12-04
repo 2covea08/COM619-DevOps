@@ -21,7 +21,8 @@ type Recipe = {
   allergens?: string;
   likes: number;
   ingredients: string;
-  authorName?: string; // optional: only if your API adds it
+  authorName?: string; 
+  imagePublicId?: string;
 };
 
 type Status = 'loading' | 'success' | 'error';
@@ -30,24 +31,34 @@ const FAVOURITES_ENDPOINT = '/api/recipe/favourite';
 const QUICK_SEARCHES = ['Pasta', 'Chicken', 'Rice', 'Vegetarian', 'No-cook lunch'];
 
 
-function Thumbnail({
-  alt
-}: {
-  publicId?: string;
-  alt: string;
-}) {
+import { CldImage } from 'next-cloudinary';
+
+const FALLBACK_IMAGE = '/SB_Logo_2.png';
+
+function Thumbnail({ publicId, alt }: { publicId?: string; alt: string }) {
+  if (!publicId) {
+    return (
+      <img
+        className="ph1"
+        src={FALLBACK_IMAGE}
+        alt={alt}
+        width={400}
+        height={300}
+        style={{ objectFit: 'contain', width: '100%', height: '300px' }}
+      />
+    );
+  }
+
   return (
-    <img
+    <CldImage
       className="ph1"
-      src="/SB_Logo_2.png"
+      src={publicId}
       alt={alt}
       width={400}
       height={300}
-      style={{
-        objectFit: "contain",
-        width: "100%",
-        height: "300px"
-      }}
+      crop="fill"
+      gravity="auto"
+      style={{ objectFit: 'cover', width: '100%', height: '300px' }}
     />
   );
 }
@@ -173,7 +184,7 @@ export default function FavouritesPage() {
           {visibleRecipes.map((recipe) => (
             <div className="recipe" key={recipe._id}>
               <div className="imgContainer">
-                <Thumbnail publicId="betterauth-test2" alt="Test image 2" />
+                <Thumbnail publicId={recipe.imagePublicId} alt={recipe.rcpName} />
               </div>
               <div className="info">
                 <button onClick={() => toggleFavourite(recipe._id)}>☆ Saved</button>
