@@ -18,11 +18,6 @@ jobs:
 
       - run: npm ci
 
-      - name: Start server
-        run: |
-          npm run dev &
-          sleep 15
-
       - name: Check server
         run: |
           curl http://localhost:3000

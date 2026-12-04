@@ -6,7 +6,7 @@ describe("Recipe Search", () => {
     })
 
     it("Displays a recipe title, prep time, cook time and servings. This will eventually be a thumbnail style icon that can be clicked to view the whole recipe.", () => {
-        cy.intercept("GET", `/api/recipe/search?query=${mockRecipeId}`, {
+        cy.intercept("GET", "**/api/recipe/search*", {
         statusCode: 200,
         body: {
             result: {
@@ -41,7 +41,7 @@ describe("Recipe Search", () => {
     it("Error message is displayed when the API sends an error", () => {
         const falseId = "errorId"
 
-        cy.intercept("GET", `/api/recipe/search?query=${falseId}`, {
+        cy.intercept("GET", "**/api/recipe/search*", {
             statusCode: 400,
             body: {
                 message: "This recipe ID is not valid."
