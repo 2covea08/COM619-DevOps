@@ -20,7 +20,11 @@ export default function Account() {
 
     const [prs , setPrs] = useState(false);
     const [emails , setEmails] = useState(false);
-    const [activity, setActivity] = useState(false);  
+    const [activity, setActivity] = useState(false);
+
+    async function getProfile() {
+        
+    }
 
     return(
         <div id="main">
