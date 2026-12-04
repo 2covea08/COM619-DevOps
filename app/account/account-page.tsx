@@ -102,7 +102,7 @@ export default function Account() {
             <div id="preferences">
                 <div className="sectHead">
                     <p className="subtitle">Make it yours</p>
-                    <h1 className="title">Golbal preferences</h1>
+                    <h1 className="title">Global preferences</h1>
                     <p className="decription">Set your defaults once. We'll use them to shape recipe suggestions across Student Bites.</p>
                 </div>
 

@@ -51,7 +51,7 @@ export default function Search() {
             <h1 id="mainTitle">What are you hungry for?</h1>
             <p id="mainDesc">From a quick lunch to a cupboard-only dinner, find a recipe that fits student life.</p>
 
-            {/* <div id="quickSearch">
+            <div id="quickSearch">
                 <p>Popular searches</p>
                 <button id="btn1">Pasta</button>
                 <button id="btn2">Chicken</button>
@@ -72,7 +72,7 @@ export default function Search() {
                         <a>Dairy-free</a>
                     </div>
                 </div>
-            </div> */}
+            </div>
             
             <div id="searchContainer">
                 <label htmlFor="searchBar" id="searchText">Search for a recipe</label>

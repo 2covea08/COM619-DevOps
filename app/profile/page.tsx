@@ -6,7 +6,7 @@ import Profile from './profile-page';
 export default async function ProfilePage() {
     const session = await auth.api.getSession({headers: await headers()})
     if (!session) {
-        redirect('/auth/login')
+        redirect('/auth')
     }
 
     return <Profile />
