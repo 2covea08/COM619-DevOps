@@ -1,5 +1,5 @@
 describe("Recipe Search", () => {
-    const mockRecipeId = "89g5a6f5s4d8f5f6a8g9x8c7"
+    const recipeName = "betterauth-test2"
 
     beforeEach(() => {
         cy.visit("http://localhost:3000/search")
@@ -10,30 +10,28 @@ describe("Recipe Search", () => {
         statusCode: 200,
         body: {
             result: {
-                _id: mockRecipeId,
-                rcpName: "Pot Noodle Sandwich",
-                rcpDesc: "Pot Noodle of your choice between two slices of bread.",
-                prepTime: 5,
-                cookTime: 5,
-                servings: 1,
-                allergens: "Sleep",
+                _id: "6b0cacf5426c7c808690ff1e",
+                rcpName: "testing update",
+                rcpDesc: "im going a tad insane",
+                prepTime: 0,
+                cookTime: 15,
+                servings: 25,
             },
             steps: [
-            { _id: "step1", stepNum: 1, instruction: "Prepare the pot noodle following the istructions on the packaging." },
-            { _id: "step2", stepNum: 2, instruction: "Butter your bread if desired and place pot noodle between the slices." },
+            { _id: "6b0cacf5426c7c808690ff1f", stepNum: 1, instruction: "do the thing" },
             ],
         },
         }).as("getRecipe");
 
-        cy.get("#searchBar").type(mockRecipeId);
+        cy.get("#searchBar").type(recipeName);
         cy.get("#searchButton").click();
 
         cy.wait("@getRecipe");
 
         cy.get("#resultsContainer").within(() => {
-        cy.contains("h2", "Pot Noodle Sandwich").should("be.visible");
-        cy.contains("Pot Noodle of your choice between two slices of bread.").should("not.exist");
-        cy.contains("Prep Time: 5 mins - Cook Time: 5 mins - Servings: 1").should("be.visible");
+        cy.contains("h2", "betterauth-test2").should("be.visible");
+        cy.contains("this is a test of nextjs with better auth2").should("not.exist");
+        cy.contains("Prep Time: 0 mins - Cook Time: 0 mins - Servings: 1").should("be.visible");
         cy.contains("Allergens: Sleep").should("not.exist");
         });
     });
