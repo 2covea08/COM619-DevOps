@@ -60,7 +60,7 @@ export default function Browse() {
         }
 
         try {
-            const response = await fetch(`/api/recipes`, {
+            const response = await fetch(`/api/recipe`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
