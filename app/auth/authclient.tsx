@@ -10,26 +10,35 @@ export default function Auth() {
     const [password, setPassword] = useState("");
     const [name, setName] = useState("");
     const [username, setUsername] = useState("");
+    const [error, setError] = useState("");
     const router = useRouter();
 
     const emailLogin = async (e: React.SubmitEvent) => {
         e.preventDefault()
+        setError("");
         try {
             if (isSignIn) {
                 const login = await signIn(email, password);
-                if (!login.user) {
-                    alert("Incorrect Login");
+                if (login.error || !login.user) {
+                    setError(
+                        login.error?.message || "Incorrect email or password. Please try again."
+                    );
                     return;
                 }
             } else {
                 const signup = await signUp(email, password, name, username)
-                if (!signup.user) {
-                    alert("Failed to sign up")
+                if (signup.error || !signup.user) {
+                    setError(
+                        signup.error?.message || "Unable to create your account. Please try again."
+                    );
                     return;
                 }
             } router.push("/")
         } catch(err) {
-            alert(err)
+            console.error("Authentication error:", err);
+            setError(
+                err instanceof Error ? err.message : "Something went wrong. Please try again."
+            );
         }
     }
 
@@ -67,7 +76,10 @@ export default function Auth() {
                             Email
                         </label>
                         <input type="text" id="first" name="first" placeholder="Enter your email" 
-                        required value={email} onChange={(e) => setEmail(e.target.value)}></input>
+                        required value={email} onChange={(e) => {
+                            setEmail(e.target.value);
+                            setError("");
+                        }}></input>
                     </div>
                     
                     <div id="pwrd">
@@ -75,8 +87,18 @@ export default function Auth() {
                             Password
                         </label>
                         <input type="password" id="password" name="password" placeholder="Enter your password" 
-                        required value={password} onChange={(e) => setPassword(e.target.value)}></input>
+                        required value={password} onChange={(e) => {
+                            setPassword(e.target.value)
+                            setError("")
+                        }}></input>
                     </div>
+
+                    {error && (
+                            <p role="alert" className="auth-error">
+                                {error}
+                            </p>
+                        )}
+
                     <div className="wrap">
                         <button type="submit">
                             {isSignIn ? "Log in to Student Bites" : "Create a free account"}
