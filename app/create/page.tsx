@@ -83,7 +83,7 @@ export default function Browse() {
     }
 
     return(
-        <div id="main">
+        <div id="main" className="createMain">
             <div className="section">
                 <p className="sectSub">From Your Student Kitchen</p>
                 <h1 className="sectTitle">Create a student recipe.</h1>
