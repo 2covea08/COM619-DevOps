@@ -46,32 +46,18 @@ export default function Search() {
     }
 
     return(
-        <div id="main">
+        <div id="main" className="searchMain">
             <p id="mainSub">Find your next meal</p>
             <h1 id="mainTitle">What are you hungry for?</h1>
             <p id="mainDesc">From a quick lunch to a cupboard-only dinner, find a recipe that fits student life.</p>
 
             <div id="quickSearch">
                 <p>Popular searches</p>
-                <button id="btn1">Pasta</button>
-                <button id="btn2">Chicken</button>
-                <button id="btn3">Rice</button>
-                <button id="btn4">Vegetarian</button>
-                <button id="btn5">No-cook lunch</button>
-            </div>
-
-            <div id="filters">
-                <div className="filterDDM">
-                    <button onClick="myFunction()" id="dietFilterBtn">Dietary Needs</button>
-                    <div id="dietPrefFilter" className="filterDDM-content">
-                        <input type="text" placeholder="Search.." id="dietPrefInput" onkeyup="filterFunction()"></input>
-                        <a>Vegetarian</a>
-                        <a>Vegan</a>
-                        <a>Halal</a>
-                        <a>Gluten-free</a>
-                        <a>Dairy-free</a>
-                    </div>
-                </div>
+                <button id="btn1">Vegetarian</button>
+                <button id="btn2">Vegan</button>
+                <button id="btn3">Halal</button>
+                <button id="btn4">Gluten-free</button>
+                <button id="btn5">Dairy-free</button>
             </div>
             
             <div id="searchContainer">

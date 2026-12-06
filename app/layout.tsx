@@ -30,6 +30,7 @@ export default async function RootLayout({ children, }: Readonly<{children: Reac
     <html 
     lang="en"
     className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    suppressHydrationWarning
     >
     <head>
       <script dangerouslySetInnerHTML={{ __html: darkLightScript }} />

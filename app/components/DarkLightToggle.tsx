@@ -3,7 +3,7 @@
 export default function LightDarkToggle() {
     const lightDarkToggle = () => {
         const isDark = document.documentElement.classList.toggle("darkmode")
-        localStorage.setItem("darkMode", isDark ? "active" : "inactive")
+        localStorage.setItem("darkmode", isDark ? "active" : "inactive")
     }
 
     return (

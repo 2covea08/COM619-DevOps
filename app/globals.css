@@ -14,6 +14,10 @@
     --ddm-cont-base-text: #000000;
     --ddm-cont-hover-text: #FFFFFF;
     --ddm-cont-hover: #c43d0c;
+
+    --filter-ddm-bnt: #2c613d;
+    --filter-ddm-btn-hover: #1d4a2b;
+    --filter-ddm-cont-hover: #bfbaae;
 }
 
 .darkmode{
@@ -243,3 +247,128 @@ body{
     font-family: 'Times New Roman', Times, serif;
 }
 
+/* Index */
+#main{
+    background: var(--cont-color);
+    height: 75vh;
+    margin: 0;
+}
+
+#mainSub{
+    color: var(--sub-text-color);
+    padding-top: 10px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#mainTitle{
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#mainDesc{
+    color: var(--desc-text-color);
+    padding-top: 5px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#rcpContainer{
+    height: 40vh;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin: 0;
+    margin-top: 2vh;
+}
+
+.recipe{
+    width: 30vw;
+    height: 40vh;
+    border: black 1px solid;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin: 0;
+    display: inline-block;
+    justify-content: space-evenly;
+}
+
+.imgContainer{
+    width: 30vw;
+    height: 30vh;
+    border: black 1px solid;
+}
+
+.imgContainer img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info{
+    display: inline-block;
+    justify-content: space-evenly;
+}
+
+.info h2, p{
+    margin-top: 1vh;
+    margin-bottom: 0;
+    margin-left: 1vw;
+}
+
+#searchContainer{
+    height: 10vh;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 5vh;
+}
+
+#searchContainer label{
+    font-size: 3vh;
+}
+
+#searchContainer input {
+    height: 3vh;
+    width: 25vw;
+    font-size: 2.5vh;
+}
+
+#searchContainer button{
+    width: 7.5vw;
+    height: 3vh;
+    font-size: 1.5vh;
+}
+
+#footer{
+    height: 15vh;
+    background: var(--footer-color);
+    margin: 0;
+    color: var(--footer-text-color);
+}
+
+/* Search */
+#main.searchMain {
+    height: auto;
+    min-height: 75vh;
+    padding-bottom: 20px;
+}
+
+#quickSearch p{
+    color: var(--desc-text-color);
+    padding-top: 5px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    margin: 0;
+}
+
+#quickSearch{
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
