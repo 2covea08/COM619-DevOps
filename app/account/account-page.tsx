@@ -163,11 +163,6 @@ export default function Account() {
                             </div>
                         </div>
                     </div>
-
-                        const [prs , setPrs] = useState(false);
-                        const [emails , setEmails] = useState(false);
-                        const [activity, setActivity] = useState(false);  
-
                     <div id="prefSave">
                         <button id="savePreferences">Save preferences</button>
                     </div>

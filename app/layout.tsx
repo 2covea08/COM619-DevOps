@@ -16,6 +16,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const darkLightScript = `
+try {
+    if (localStorage.getItem("darkmode") === "active") {
+      document.documentElement.classList.add("darkmode")
+    }
+  } catch (e) {}
+`
+
 export default async function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
   const session = await auth.api.getSession({headers: await headers()})
   return (
@@ -23,6 +31,9 @@ export default async function RootLayout({ children, }: Readonly<{children: Reac
     lang="en"
     className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: darkLightScript }} />
+    </head>
     <body>
         <Navigation session={session}/>
         {children}

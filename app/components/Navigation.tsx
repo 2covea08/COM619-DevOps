@@ -5,6 +5,7 @@ import Image from "next/image";
 import { auth } from "@/lib/auth";
 import { signOut } from "@/lib/actions/auth-actions";
 import { redirect } from "next/navigation";
+import LightDarkToggle from "./DarkLightToggle"
 
 type Session = typeof auth.$Infer.Session
 
@@ -44,6 +45,9 @@ export default function Navigation({ session }: { session: Session | null }) {
                         {!session && <Link href={'/auth'}>Login</Link>}
                         {session && <button className="ddmButton" onClick={handleSignOut}>Sign Out</button>}
                 </div>
+            </div>
+            <div id="lghtdk">
+                <LightDarkToggle />
             </div>
         </div>
         </div>
