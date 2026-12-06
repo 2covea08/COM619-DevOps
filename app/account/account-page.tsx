@@ -27,7 +27,7 @@ export default function Account() {
     }
 
     return(
-        <div id="main">
+        <div id="main" className="accountMain">
             <div id="statsSect">
                 <div id="tbLeft">
                     <p className="subtitle">Your Student Kitchen</p>
