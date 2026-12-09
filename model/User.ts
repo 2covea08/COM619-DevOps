@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose"
+import { DEFAULT_IMAGE_URL } from "@/lib/defaultImage";
 
 const userSchema = new Schema ({
     userId: {
@@ -9,7 +10,7 @@ const userSchema = new Schema ({
     image: {
             url: {
                 type: String,
-                default: "https://res.cloudinary.com/djyx33xj/image/upload/c_auto,h_474,w_474/137420f5b9c39bc911e472f5d20f053e_aek4d2.jpg"
+                default: DEFAULT_IMAGE_URL
             },
             publicId: {
                 type: String,
@@ -34,7 +35,7 @@ const userSchema = new Schema ({
         type: Boolean,
         default: false
     }
-}, {collection: "preferences", timestamp: true})
+}, { collection: "preferences", timestamps: true })
 
 const User = mongoose.models.User || mongoose.model("User", userSchema, "preferences");
 export default User;
