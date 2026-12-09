@@ -6,6 +6,7 @@ import { auth } from '@/lib/auth';
 import Navigation from "./components/Navigation";
 import { headers } from "next/headers";
 import AuthNavigation from "./components/authnav";
+import { PrefProvider } from "./components/preferences";
 import { Suspense } from "react";
 
 const geistSans = Geist({
@@ -28,7 +29,7 @@ export default async function RootLayout({ children, }: Readonly<{children: Reac
         <Suspense fallback={<div />}>
             <AuthNavigation />
         </Suspense>
-        {children}
+        <PrefProvider>{children}</PrefProvider>
     </body>
     </html>
   );
