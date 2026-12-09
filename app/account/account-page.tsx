@@ -13,10 +13,8 @@ export default function Account() {
     const [glutenfree, setGlutenFree] = useState(false);
     const [dairyfree, setDairyFree] = useState(false);
 
-    const [hob , setHob] = useState(false);
-    const [microwave , setMicrowave] = useState(false);
-    const [oven , setOven] = useState(false);
-    const [blender, setBlender] = useState(false);
+    const [darkMode , setDarkMode] = useState(false);
+    const [units , setUnits] = useState(false);
 
     const [prs , setPrs] = useState(false);
     const [emails , setEmails] = useState(false);
@@ -127,15 +125,11 @@ export default function Account() {
                         </div>
 
                         <div id="kitchen">
-                            <h3>Kitchen access</h3>
-                            <input type="checkbox" id="hob" name="hob" checked={hob} onChange={(e) => setHob(e.target.checked)}></input>
-                            <label htmlFor="hob">Hob</label>
-                            <input type="checkbox" id="microwave" name="microwave" checked={microwave} onChange={(e) => setMicrowave(e.target.checked)}></input>
-                            <label htmlFor="microwave">Microwave</label>
-                            <input type="checkbox" id="oven" name="oven" checked={oven} onChange={(e) => setOven(e.target.checked)}></input>
-                            <label htmlFor="oven">Oven</label>
-                            <input type="checkbox" id="blender" name="blender" checked={blender} onChange={(e) => setBlender(e.target.checked)}></input>
-                            <label htmlFor="blender">Blender</label>
+                            <h3>Global preferences</h3>
+                            <input type="checkbox" id="darkMode" name="darkMode" checked={darkMode} onChange={(e) => setDarkMode(e.target.checked)}></input>
+                            <label htmlFor="hob">Dark Mode</label>
+                            <input type="checkbox" id="units" name="units" checked={units} onChange={(e) => setUnits(e.target.checked)}></input>
+                            <label htmlFor="microwave">Units</label>
                         </div>
                     </div>
 
