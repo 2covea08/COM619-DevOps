@@ -5,6 +5,8 @@ import Link from "next/link";
 import { auth } from '@/lib/auth';
 import Navigation from "./components/Navigation";
 import { headers } from "next/headers";
+import AuthNavigation from "./components/authnav";
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +27,6 @@ try {
 `
 
 export default async function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
-  const session = await auth.api.getSession({headers: await headers()})
   return (
     <html 
     lang="en"
@@ -36,7 +37,9 @@ export default async function RootLayout({ children, }: Readonly<{children: Reac
       <script dangerouslySetInnerHTML={{ __html: darkLightScript }} />
     </head>
     <body>
-        <Navigation session={session}/>
+        <Suspense fallback={<div />}>
+          <AuthNavigation />
+        </Suspense>
         {children}
     </body>
     </html>

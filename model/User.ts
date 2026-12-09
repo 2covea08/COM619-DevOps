@@ -6,14 +6,21 @@ const userSchema = new Schema ({
         required: true,
         index: true
     },
-    pImage: {
-        type: String,
-        trim: true
-    },
+    image: {
+            url: {
+                type: String,
+                default: "https://res.cloudinary.com/djyx33xj/image/upload/c_auto,h_474,w_474/137420f5b9c39bc911e472f5d20f053e_aek4d2.jpg"
+            },
+            publicId: {
+                type: String,
+                default: ""
+            }
+        },
     bio: {
         type: String,
         trim: true,
-        default: ""
+        default: "",
+        maxlength: 200
     },
     darkMode: {
         type: Boolean,
@@ -27,7 +34,7 @@ const userSchema = new Schema ({
         type: Boolean,
         default: false
     }
-}, {collection: "users", timestamp: true})
+}, {collection: "preferences", timestamp: true})
 
-const User = mongoose.models.User || mongoose.model("User", userSchema, "users");
+const User = mongoose.models.User || mongoose.model("User", userSchema, "preferences");
 export default User;
