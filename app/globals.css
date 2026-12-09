@@ -456,6 +456,12 @@ body{
     width: 3vw;
 }
 
+#profileImage, #user img{
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
 #user h2{
     padding: 1vw;
     margin: 0;

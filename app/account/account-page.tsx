@@ -1,11 +1,14 @@
 "use client";
-import { useState } from "react";
-import { ReactFormState } from "react-dom/client";
+import { useEffect, useRef, useState } from "react";
+import { usePreferences, type ProfileImage } from "@/app/components/PreferencesProvider";
+import { DEFAULT_IMAGE_URL } from "@/lib/defaultImage";
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
 export default function Account() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
-    const [bio, setBio] = useState<string | null>(null);
+    const [bio, setBio] = useState("");
 
     const [vegetarian , setVegetarian] = useState(false);
     const [vegan , setVegan ] = useState(false);
@@ -13,16 +16,104 @@ export default function Account() {
     const [glutenfree, setGlutenFree] = useState(false);
     const [dairyfree, setDairyFree] = useState(false);
 
-    const [darkMode , setDarkMode] = useState(false);
-    const [units , setUnits] = useState(false);
+    const [darkMode, setDarkMode] = useState(false);
+    const [units, setUnits] = useState(false);
+
+    const [pendingFile, setPendingFile] = useState<File | null>(null);
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const [removeImage, setRemoveImage] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const [profileStatus, setProfileStatus] = useState("");
+    const [prefStatus, setPrefStatus] = useState("");
+
+    const prefs = usePreferences();
+    const saveDark = useRef(prefs.darkMode);
+
+    useEffect(() => { prefs.refresh(); }, [prefs.refresh]);
+
+    useEffect(() => { saveDark.current = prefs.darkMode; if (prefs.loaded) setDarkMode(prefs.darkMode); }, [prefs.loaded, prefs.darkMode]);
+    useEffect(() => { if (prefs.loaded) setUnits(prefs.units); }, [prefs.loaded, prefs.units]);
+    useEffect(() => { if (prefs.loaded) setBio(prefs.bio); }, [prefs.loaded, prefs.bio]);
+
+    useEffect(() => {
+        return () => prefs.previewDarkMode(saveDark.current);
+    }, [prefs.previewDarkMode]);
+
+    useEffect(() => {
+        return () => { if (previewUrl) URL.revokeObjectURL(previewUrl); };
+    }, [previewUrl]);
+
+    const displayImage = previewUrl ?? (removeImage ? DEFAULT_IMAGE_URL : prefs.image.url);
+
+    function handleFileChosen(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0];
+        e.target.value = "";
+        if (!file) return;
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            setProfileStatus("Please choose a JPG or PNG");
+            return;
+        }
+        if (file.size > MAX_IMAGE_SIZE) {
+            setProfileStatus("Image too big");
+            return;
+        }
+        setProfileStatus("");
+        setPendingFile(file);
+        setPreviewUrl(URL.createObjectURL(file));
+        setRemoveImage(false);
+    };
+
+    function handleRemovePhoto() {
+        setPendingFile(null);
+        setPreviewUrl(null);
+        setRemoveImage(true);
+        setProfileStatus("");
+    };
+
+    async function handleSaveProfile() {
+        setProfileStatus("Saving")
+        try {
+            let image: ProfileImage | null | undefined;
+
+            if (pendingFile) {
+                const form = new FormData();
+                form.append("file", pendingFile);
+                const res = await fetch("/api/preferences/image", { method: "POST", body: form });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => null);
+                    setPrefStatus(err?.message ?? "Could not upload image");
+                    return;
+                }
+                image = await res.json();
+            } else if (removeImage) {
+                image = null;
+            }
+
+            const body: { bio: string; image?: ProfileImage | null } = { bio };
+            if (image !== undefined) body.image = image;
+
+            const ok = await prefs.savePreferences(body);
+            if (ok) {
+                setPendingFile(null),
+                setPreviewUrl(null);
+                setRemoveImage(false);
+            }
+            setProfileStatus(ok ? "Profile saved" : "Could not save profile");
+        } catch (err) {
+            console.error(err);
+            setProfileStatus("Could not save profile")
+        };
+    };
+
+    async function handleSavePreferences() {
+        const ok = await prefs.savePreferences({ darkMode, units });
+        setPrefStatus(ok ? "Preferences saved" : "Could not save preferences");
+    }
 
     const [prs , setPrs] = useState(false);
     const [emails , setEmails] = useState(false);
     const [activity, setActivity] = useState(false);
-
-    async function getProfile() {
-        
-    }
 
     return(
         <div id="main" className="accountMain">
@@ -35,7 +126,7 @@ export default function Account() {
                 
                 <div id="tbRight">
                     <div id="user">
-                        <img id="profileImage" src="images/pfpplaceholder.png" alt="Profile Image Placeholder"></img>
+                        <img src={displayImage} alt="Your profile picture"></img>
                         <h2>User Display Name</h2>
                     </div>
                     <div id="stats">
@@ -62,7 +153,7 @@ export default function Account() {
                 <div id="profile">
                     <div id="pfp">
                         <div id="pfpOverview">
-                            <img id="profileImage" src="images/pfpplaceholder.png" alt="Profile Image Placeholder"></img>
+                            <img id="profileImage" src={displayImage} alt="Your profile picture"></img>
                             <div id="pfpTitle">
                                 <h4>Profile picture</h4>
                                 <p>Use a clear JPG or PNG. Square photos work best, up to 5 MB.</p>
@@ -70,8 +161,9 @@ export default function Account() {
                         </div>
                         
                         <div id="pfpOptions">
-                            <button id="upload">Upload photo</button>
-                            <button id="remove">Remove photo</button>
+                            <input ref={fileInputRef} type="file" accept="image/png,image/jpeg" hidden onChange={handleFileChosen}></input>
+                            <button id="upload" type="button" onClick={() => fileInputRef.current?.click()}>Upload photo</button>
+                            <button id="remove" type="button" onClick={handleRemovePhoto}>Remove photo</button>
                         </div>
                     </div>
 
@@ -90,11 +182,13 @@ export default function Account() {
                         
                         <div id="bio">
                             <label htmlFor="bioIn">A short bio about yourself</label>
-                            <textarea id="bioIn" name="bioIn" rows={10} cols={70}  value={bio ?? ""} onChange={(e) => setBio(e.target.value)}></textarea>
+                            <textarea id="bioIn" name="bioIn" rows={10} cols={70} maxLength={200} value={bio} onChange={(e) => setBio(e.target.value)}></textarea>
+                            <p>{bio.length}/200</p>
                         </div>
                         
                         <div id="save">
-                            <button id="saveProfile">Save changes</button>
+                            <button id="saveProfile" type="button" onClick={handleSaveProfile}>Save changes</button>
+                            {profileStatus && <p role="status">{profileStatus}</p>}
                         </div>
                             
                     </div>
