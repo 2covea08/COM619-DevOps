@@ -252,7 +252,8 @@ export default function Account() {
                         </div>
                     </div>
                     <div id="prefSave">
-                        <button id="savePreferences">Save preferences</button>
+                        <button id="savePreferences" type="button" onClick={handleSavePreferences}>Save preferences</button>
+                        {prefStatus && <p role="status">{prefStatus}</p>}
                     </div>
                 </div>
             </div>

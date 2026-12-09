@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from "next/server"
-import dbConnect from "@/lib/mongodb";
-import { auth } from "@/lib/auth"
+import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
+import dbConnect from "@/lib/mongodb";
+import { auth } from "@/lib/auth";
 import User from "@/model/User";
 import cloudinary from "@/lib/cloudinary";
 import { DEFAULT_IMAGE_URL } from "@/lib/defaultImage";
@@ -11,25 +11,51 @@ type ProfileImageData = {
   publicId: string;
 };
 
+// export async function GET(request: NextRequest) {
+//     try {
+//         await dbConnect();
+
+//         const session = await auth.api.getSession({headers: await headers()});
+//         if (!session) {
+//             return NextResponse.json({message: "Unauthorized"}, {status: 401})
+//         }
+
+//         const preferences  = await User.findOneAndUpdate(
+//             { userId: session.user.id },
+//             { $setOnInsert: { userId: session.user.id } },
+//             { new: true, upsert: true, runValidators: true }
+//         );
+
+//         return NextResponse.json(preferences, {status: 200});
+//     } catch (err) {
+//         console.log(err)
+//         return NextResponse.json({message: "Internal Server Error"}, {status: 500});
+//     };
+// };
+
 export async function GET(request: NextRequest) {
     try {
         await dbConnect();
 
-        const session = await auth.api.getSession({headers: await headers()});
+        const session = await auth.api.getSession({ headers: await headers() });
         if (!session) {
-            return NextResponse.json({message: "Unauthorized"}, {status: 401})
-        }
+            return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+        };
 
-        const preferences  = await User.findOneAndUpdate(
-            { userId: session.user.id },
-            { $setOnInsert: { userId: session.user.id } },
-            { new: true, upsert: true, runValidators: true }
+        const preferences = await User.findOne({ userId: session.user.id }).lean();
+
+        return NextResponse.json(
+            preferences ?? {
+                darkmode: false,
+                units: false,
+                bio: "",
+                image: { url: DEFAULT_IMAGE_URL, publicId: "" },
+            },
+            { status: 200 }
         );
-
-        return NextResponse.json(preferences, {status: 200});
     } catch (err) {
-        console.log(err)
-        return NextResponse.json({message: "Internal Server Error"}, {status: 500});
+        console.error(err);
+        return NextResponse.json({ message: "Internal server error" }, { status: 500 });
     };
 };
 
@@ -90,13 +116,13 @@ export async function PATCH(request: NextRequest) {
             Object.entries(data).filter(([key]) => allowedFields.includes(key))
         );
 
-        if(Object.keys(filtered).length === 0) {
+        if (Object.keys(filtered).length === 0) {
             return NextResponse.json({ message: "No fields to update" }, { status: 400 });
         };
-        if(filtered.darkMode !== undefined && typeof filtered.darkMode !== "boolean") {
+        if ("darkMode" in filtered && typeof filtered.darkMode !== "boolean") {
             return NextResponse.json({ message: "Invalid dark mode value" }, { status: 400 });
         };
-        if(filtered.units !== undefined && typeof filtered.unuts !== "boolean") {
+        if ("units" in filtered && typeof filtered.units !== "boolean") {
             return NextResponse.json({ message: "Invalid units value" }, { status: 400 });
         };
         if(filtered.bio !== undefined) {

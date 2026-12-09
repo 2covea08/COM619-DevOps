@@ -4,8 +4,6 @@ import type { UploadApiResponse } from "cloudinary";
 import { auth } from "@/lib/auth"
 import cloudinary from "@/lib/cloudinary";
 
-export const runtime = "nodejs";
-
 const MAX_SIZE = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg", "image/png"];
 

@@ -2,10 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import Link from "next/link";
-import { auth } from '@/lib/auth';
-import Navigation from "./components/Navigation";
-import { headers } from "next/headers";
 import AuthNavigation from "./components/authnav";
 import { PreferencesProvider } from "./components/PreferencesProvider";
 import { Suspense } from "react";
@@ -28,7 +24,7 @@ try {
   } catch (e) {}
 `
 
-export default async function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
+export default function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
   return (
     <html 
     lang="en"
