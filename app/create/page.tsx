@@ -189,11 +189,11 @@ export default function Browse() {
                     <div id="stepsContainer">
                         {steps.map((step, index) => (
                             <div key={index} className="stepItem">
-                                <h3>Step #</h3>
-                                <div id="stpImgContainer">
+                                <h3>Step {step.stepNum}</h3>
+                                {/* <div id="stpImgContainer">
                                     <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
                                 </div>
-                                <button>Upload Image</button>
+                                <button>Upload Image</button> */}
                                 <textarea className="step" name="step" onChange={(e) => stepChangeHandler(index, e.target.value)}></textarea>
                             </div>
                                            

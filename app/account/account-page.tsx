@@ -204,53 +204,16 @@ export default function Account() {
 
                 <div id="settings">
                     <div id="setLeft">
-                        <div id="diet">
-                            <h3>Dietary preferences</h3>
-                            <input type="checkbox" id="vegetarian" name="vegetarian" checked={vegetarian} onChange={(e) => setVegetarian(e.target.checked)}></input>
-                            <label htmlFor="vegetarian">Vegetarian</label>
-                            <input type="checkbox" id="vegan" name="vegan" checked={vegan} onChange={(e) => setVegan(e.target.checked)}></input>
-                            <label htmlFor="vegan">Vegan</label>
-                            <input type="checkbox" id="halal" name="halal" checked={halal} onChange={(e) => setHalal(e.target.checked)}></input>
-                            <label htmlFor="halal">Halal</label>
-                            <input type="checkbox" id="glutenfree" name="glutenfree" checked={glutenfree} onChange={(e) => setGlutenFree(e.target.checked)}></input>
-                            <label htmlFor="glutenfree">Gluten-free</label>
-                            <input type="checkbox" id="dairyfree" name="dairyfree" checked={dairyfree} onChange={(e) => setDairyFree(e.target.checked)}></input>
-                            <label htmlFor="dairyfree">Dairy-free</label>
-                        </div>
-
                         <div id="kitchen">
                             <h3>Global preferences</h3>
                             <input type="checkbox" id="darkMode" name="darkMode" checked={darkMode} onChange={(e) => setDarkMode(e.target.checked)}></input>
                             <label htmlFor="hob">Dark Mode</label>
+                            <br/>
                             <input type="checkbox" id="units" name="units" checked={units} onChange={(e) => setUnits(e.target.checked)}></input>
                             <label htmlFor="microwave">Units</label>
                         </div>
                     </div>
 
-                    <div id="setRight">
-                        <h3>Discovery & updates</h3>
-                        <div className="d-u">
-                            <div id="prsText">
-                                <h4>Personalised recipe suggestions</h4>
-                                <input type="checkbox" id="prs" name="prs" checked={prs} onChange={(e) => setPrs(e.target.checked)}></input>
-                                <label htmlFor="prs">Use your saves and preferences to improve recommendations.</label>
-                            </div>
-                        </div>
-                        <div className="d-u">
-                            <div id="weeklyEmail">
-                                <h4>Weekly student recipe email</h4>
-                                <input type="checkbox" id="emails" name="emails" checked={emails} onChange={(e) => setEmails(e.target.checked)}></input>
-                                <label htmlFor="emails">A useful Sunday recipe, campus tips and seasonal ideas.</label>
-                            </div>
-                        </div>
-                        <div className="d-u">
-                            <div id="recipeActivity">
-                                <h4>Recipe activity</h4>
-                                <input type="checkbox" id="activity" name="activity" checked={activity} onChange={(e) => setActivity(e.target.checked)}></input>
-                                <label htmlFor="activity">Email me when someone saves or comments on my recipe.</label>
-                            </div>
-                        </div>
-                    </div>
                     <div id="prefSave">
                         <button id="savePreferences" type="button" onClick={handleSavePreferences}>Save preferences</button>
                         {prefStatus && <p role="status">{prefStatus}</p>}
@@ -262,7 +225,7 @@ export default function Account() {
                 <div className="sectHead">
                     <p className="subtitle">Your student recipes</p>
                     <h1 className="title">Recipes you’re sharing</h1>
-                    <p className="decription">Review perhtmlFormance, update a published recipe or pick up a draft exactly where you left it.</p>
+                    <p className="decription">Review performance, update a published recipe or pick up a draft exactly where you left it.</p>
                 </div>
                 
                 <div id="filter">
