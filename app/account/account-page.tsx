@@ -8,13 +8,8 @@ const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 export default function Account() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
+    const [account, setAccount] = useState({ displayUsername: "", name: "" })
     const [bio, setBio] = useState("");
-
-    const [vegetarian , setVegetarian] = useState(false);
-    const [vegan , setVegan ] = useState(false);
-    const [halal , setHalal ] = useState(false);
-    const [glutenfree, setGlutenFree] = useState(false);
-    const [dairyfree, setDairyFree] = useState(false);
 
     const [darkMode, setDarkMode] = useState(false);
     const [units, setUnits] = useState(false);
@@ -31,6 +26,20 @@ export default function Account() {
     const saveDark = useRef(prefs.darkMode);
 
     useEffect(() => { prefs.refresh(); }, [prefs.refresh]);
+
+    useEffect(() => {
+        async function loadAccount() {
+            const res = await fetch ("/api/preferences", { cache: "no-store" });
+            if (!res.ok) return;
+            const data = await res.json();
+            setAccount({ displayUsername: data.displayUsername, name: data.name});
+            setName(data.displayUsername);
+            setEmail(data.email);
+        }
+        loadAccount().catch(console.error);
+    }, []);
+
+    const showName = account.displayUsername || account.name;
 
     useEffect(() => { saveDark.current = prefs.darkMode; if (prefs.loaded) setDarkMode(prefs.darkMode); }, [prefs.loaded, prefs.darkMode]);
     useEffect(() => { if (prefs.loaded) setUnits(prefs.units); }, [prefs.loaded, prefs.units]);
@@ -82,7 +91,7 @@ export default function Account() {
                 const res = await fetch("/api/preferences/image", { method: "POST", body: form });
                 if (!res.ok) {
                     const err = await res.json().catch(() => null);
-                    setPrefStatus(err?.message ?? "Could not upload image");
+                    setProfileStatus(err?.message ?? "Could not upload image");
                     return;
                 }
                 image = await res.json();
@@ -99,7 +108,30 @@ export default function Account() {
                 setPreviewUrl(null);
                 setRemoveImage(false);
             }
-            setProfileStatus(ok ? "Profile saved" : "Could not save profile");
+            if (!ok) {
+                setProfileStatus("Could not save profile");
+                return;
+            }
+
+            if (name.trim() === account.displayUsername) {
+                setProfileStatus("Profile saved");
+                return;
+            }
+
+            const res = await fetch("/api/preferences", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ displayUsername: name.trim() }),
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                setProfileStatus(data?.message ?? "Could not save name");
+                return;
+            }
+
+            setAccount({ displayUsername: data.displayUsername, name: data.name })
+            setName(data.displayUsername)
+            setProfileStatus("Profile saved");
         } catch (err) {
             console.error(err);
             setProfileStatus("Could not save profile")
@@ -120,14 +152,14 @@ export default function Account() {
             <div id="statsSect">
                 <div id="tbLeft">
                     <p className="subtitle">Your Student Kitchen</p>
-                    <h1 className="title">Good to see you, *Insert User First Name Here*!</h1>
+                    <h1 className="title" id="mainName">Good to see you, {showName}!</h1>
                     <p className="decription">Keep your profile fresh, tune your cooking preferences and manage the recipes you share with student cooks.</p>
                 </div>
                 
                 <div id="tbRight">
                     <div id="user">
                         <img src={displayImage} alt="Your profile picture"></img>
-                        <h2>User Display Name</h2>
+                        <h2 id="secondName">{showName}</h2>
                     </div>
                     <div id="stats">
                         <div id="recipe">
@@ -171,11 +203,11 @@ export default function Account() {
                         <div id="name_email">
                             <div id="name">
                                 <label htmlFor="nameIn">Name</label> 
-                                <input type="text" id="nameIn" name="nameIn" value={name} onChange={(e) => setName(e.target.value)}></input>
+                                <input type="text" id="nameIn" name="nameIn" value={name} maxLength={30} onChange={(e) => setName(e.target.value)}></input>
                             </div>
                             <div id="email">
                                 <label htmlFor="emailIn">Email</label>
-                                <input type="text" id="emailIn" name="emailIn" value={email} onChange={(e) => setEmail(e.target.value)}></input>
+                                <input type="email" id="emailIn" name="emailIn" value={email} readOnly></input>
                                 <p>Your email stays private</p>
                             </div>
                         </div>
@@ -207,10 +239,10 @@ export default function Account() {
                         <div id="kitchen">
                             <h3>Global preferences</h3>
                             <input type="checkbox" id="darkMode" name="darkMode" checked={darkMode} onChange={(e) => setDarkMode(e.target.checked)}></input>
-                            <label htmlFor="hob">Dark Mode</label>
+                            <label htmlFor="darkMode">Dark Mode</label>
                             <br/>
                             <input type="checkbox" id="units" name="units" checked={units} onChange={(e) => setUnits(e.target.checked)}></input>
-                            <label htmlFor="microwave">Units</label>
+                            <label htmlFor="units">Units</label>
                         </div>
                     </div>
 
