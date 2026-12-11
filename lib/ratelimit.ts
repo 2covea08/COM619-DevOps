@@ -9,3 +9,10 @@ export const commentLimit = new Ratelimit({
     analytics: true,
     prefix: "ratelimit:comment"
 });
+
+export const profileLimit = new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(5, "30 s"),
+    analytics: true,
+    prefix: "ratelimit:profile"
+})

@@ -21,6 +21,9 @@
 |---|---|---|---|
 | rcpName | string | Yes | Name of recipe |
 | rcpDesc | string | No | Description of recipe |
+| image | container | Yes | Container with image data |
+| url | string | Yes | URL provided by Cloudinary |
+| publicId | string | Yes | Public ID associated with url |
 | vegetarian | boolean | No | Optional if recipe is vegetarian |
 | vegan | boolean | No | Optional if recipe is vegan |
 | halal | boolean | No | Optional if recipe is halal |
@@ -49,6 +52,17 @@
 **Description**: Get all recipe information from rcpId | Delete recipe
 
 
+## Popular
+
+**Endpoint**: `/api/recipe/popular?qty=`
+
+**METHOD**: GET
+
+**Authentication Required**: Yes
+
+**Description**: Returns most popular recipes in database. User can choose the quantity of results.
+
+
 ## Search
 
 **Endpoint**: `api/recipe/search?query=`
@@ -59,7 +73,13 @@
 
 **Description**: Finds all recipes in database matching query
 
-**Status**: Needs update to allow filter in search query
+**Endpoint**: `api/recipe/search?query=&{filter}=`
+
+**Options**: vegan, glutenFree, vegetarian, halal, dairyFree
+
+**Method**: GET
+
+**Description**: Find all recipes in database matching query and chosen filters
 
 ## Favourite
 
@@ -107,3 +127,13 @@
 |---|---|
 | DELETE | Deletes comment with corresponding ObjectID |
 | PATCH | Updates comment with corresponding ObjectID, requires comment field |
+
+## Profile
+
+**Endpoint**: `api/profile?userId=`
+
+**Method**: GET
+
+**Authentication Required**: No
+
+**Description**: Get all stored information on an individual user
