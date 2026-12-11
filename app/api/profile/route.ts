@@ -4,6 +4,7 @@ import User from '@/model/User';
 import mongoose from "mongoose";
 import { headers } from 'next/headers';
 import { profileLimit } from "@/lib/ratelimit";
+import Recipe from "@/model/Recipe";
 
 export async function GET(request: NextRequest) {
     try{
@@ -39,7 +40,9 @@ export async function GET(request: NextRequest) {
             userId: params
         })
 
-        return NextResponse.json({user, extra}, {status: 200})
+        const recipe = await Recipe.find({ userId: user._id })
+
+        return NextResponse.json({user, extra, recipe}, {status: 200})
     } catch (err) {
         console.log(err)
         return NextResponse.json({message: "Internal Server Error"}, {status: 500})
