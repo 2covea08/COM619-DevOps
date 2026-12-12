@@ -1,5 +1,6 @@
 "use server";
 
+import { redirect } from "next/navigation";
 import { auth } from "../auth";
 import { headers } from "next/headers";
 
@@ -21,6 +22,22 @@ export const signIn = async (email: string, password: string) => {
     });
 
     return result;
+};
+
+export const signInSocial = async () => {
+  const { url } = await auth.api.signInSocial({
+    body: {
+      provider: "github",
+      callbackURL: "/",
+    },
+  });
+  
+  if (typeof url !== "string" || !url) {
+        throw new Error("Failed to generate Github sign-in URL");
+    }
+
+    return url;
+
 };
 
 export const signOut = async () => {

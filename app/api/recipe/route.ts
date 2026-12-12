@@ -95,8 +95,9 @@ export async function GET(request: NextRequest) {
         if (!result) {
             return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
         };
+        const steps = await Step.find({ rcpId: result._id })    
 
-        return NextResponse.json({result});
+        return NextResponse.json({result, steps});
     } catch (err) {
         return NextResponse.json({message: "Internal Server Error"}, {status: 500})
     };
