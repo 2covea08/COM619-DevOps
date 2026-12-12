@@ -1,8 +1,6 @@
 "use client";
-import { RenameNXCommand } from "@upstash/redis";
-import { responseCookiesToRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
-import { useState } from "react";
-import { ReactFormState } from "react-dom/client";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 interface Recipe {
     _id: string;
@@ -25,29 +23,44 @@ interface Recipe {
 }
 
 export default function Search() {
+    return (
+        <Suspense>
+            <SearchContent />
+        </Suspense>
+    );
+}
+
+function SearchContent() {
+    const urlQuery = useSearchParams().get("query") ?? "";
+
     const [query, setQuery] = useState("");
     const [recipes, setRecipes] = useState<Recipe[]>([]);
     const [error, setError] = useState("");
 
-    const searchHandler = async () => {
-        setError("");
-        setRecipes([]);
-        try{
-            const response = await fetch(`/api/recipe/search?query=${encodeURIComponent(query.trim())}`)
+const searchHandler = async (term: string = query) => {
+    setError("");
+    setRecipes([]);
+    try{
+        const response = await fetch(`/api/recipe/search?query=${encodeURIComponent(term.trim())}`)
             const data = await response.json()
-            console.log(data)
 
             if (!response.ok) {
                 setError(data.message || "No recipes found.");
                 return
             }
 
-            setRecipes(Array.isArray(data) ? data :data.results ?? data.results ?? []);
+            setRecipes(Array.isArray(data) ? data : data.results ?? []);
 
         } catch(err) {
             setError("Failed to connect to the server.")
         }
     }
+
+    useEffect(() => {
+        if (!urlQuery) return;
+        setQuery(urlQuery);
+        searchHandler(urlQuery);
+    }, [urlQuery]);
 
     return(
         <div id="main" className="searchMain">
@@ -55,14 +68,14 @@ export default function Search() {
             <h1 id="mainTitle">What are you hungry for?</h1>
             <p id="mainDesc">From a quick lunch to a cupboard-only dinner, find a recipe that fits student life.</p>
 
-            <div id="quickSearch">
+            {/* <div id="quickSearch">
                 <p>Popular searches</p>
                 <button id="btn1">Vegetarian</button>
                 <button id="btn2">Vegan</button>
                 <button id="btn3">Halal</button>
                 <button id="btn4">Gluten-free</button>
                 <button id="btn5">Dairy-free</button>
-            </div>
+            </div> */}
             
             <div id="searchContainer">
                 <label htmlFor="searchBar" id="searchText">Search for a recipe</label>
@@ -70,7 +83,7 @@ export default function Search() {
                 <button id="searchButton" onClick={() => searchHandler()}>Search</button>
             </div>
 
-            {Array.isArray(recipes) && recipes.length > 0 && (
+            {recipes.length > 0 && (
                 <div id="resultsContainer">
                     {recipes.map((recipe) => (
                         <div key={recipe._id} className="recipeCard">

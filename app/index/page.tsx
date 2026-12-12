@@ -3,6 +3,7 @@ import { RenameNXCommand } from "@upstash/redis";
 import { responseCookiesToRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
 import { useState, useEffect } from "react";
 import { ReactFormState } from "react-dom/client";
+import { useRouter } from "next/navigation"
 
 interface Recipe {
     _id: string;
@@ -18,12 +19,21 @@ interface Recipe {
     glutenFree?: boolean;
     dairyFree?: boolean;
     allergens?: string;
+    image?: { url?: string }
 }
 
 export default function Index() {
     const [search, setSearch] = useState("");
     const [random, setRandom] = useState<Recipe[]>([])
     const [load, setLoad] = useState(true)
+
+    const router = useRouter();
+
+    const searchSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!search.trim()) return;
+        router.push(`/search?query=${encodeURIComponent(search.trim())}`);
+    };
 
     async function getPopular() {
         try {
@@ -39,8 +49,6 @@ export default function Index() {
         }
     }
 
-    // getPopular()
-
     useEffect(() => {
         getPopular()
     }, [])
@@ -54,6 +62,11 @@ export default function Index() {
                 {load && <p>Loading recipes.</p>}
                 {!load && random.map((recipe) => (
                     <div className="recipe" key={recipe._id}>
+                        <div className="imgContainer">
+                            {recipe.image?.url && (
+                                <img src={recipe.image.url} alt={recipe.rcpName} />
+                            )}
+                        </div>
                         <div className="info">
                             <h2>{recipe.rcpName}</h2>
                             <p>Prep Time: {recipe.prepTime ?? 0} mins - Cook Time: {recipe.cookTime ?? 0} mins - Serves: {recipe.servings ?? "0"}</p>
@@ -61,11 +74,11 @@ export default function Index() {
                     </div>
                 ))}
             </div>
-            <div id="searchContainer">
+            <form id="searchContainer" action="/search">
                 <label htmlFor="searchBar" id="searchText">Search for a recipe</label>
-                <input type="search" id="searchBar" name="searchBar" value={search} onChange={(e) => setSearch(e.target.value)}></input>
-                <button id="searchButton">Search</button>
-            </div>
+                <input type="search" id="searchBar" name="query" required value={search} onChange={(e) => setSearch(e.target.value)}></input>
+                <button id="searchButton" type="submit">Search</button>
+            </form>
             <div id="searcResults"></div>
         </div>
     );
