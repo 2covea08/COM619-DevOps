@@ -188,6 +188,11 @@ export async function PATCH(request: NextRequest) {
             return NextResponse.json({message: "No fields to update"}, {status: 400})
         };
 
+        const { steps } = updates;
+        if (steps !== undefined && (!Array.isArray(steps) || steps.some((s) => typeof s?.instruction !== "string" || !s.instruction.trim()))) {
+            return NextResponse.json({ message: "Invalid step information" } , { status: 400 })
+        }
+
         const result = await Recipe.updateOne(
             {
                 _id: rcpId,
@@ -203,6 +208,15 @@ export async function PATCH(request: NextRequest) {
         if (result.matchedCount == 0) {
             return NextResponse.json({message: "Recipe not found"}, {status: 404})
         };
+
+        if (steps) {
+            await Step.deleteMany({ rcpId })
+            await Step.insertMany(steps.map((s: { instruction: string }, i: number) => ({
+                rcpId,
+                stepNum: i + 1,
+                instruction: s.instruction
+            })))
+        }
 
         return NextResponse.json({message: "Recipe Updated Successfully!"}, {status: 200});
 

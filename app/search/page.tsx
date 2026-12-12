@@ -18,6 +18,10 @@ interface Recipe {
     glutenFree?: boolean;
     dairyFree?: boolean;
     allergens?: string;
+    image?: {
+        url?: string;
+        publicId?: string;
+    };
 }
 
 export default function Search() {
@@ -70,6 +74,11 @@ export default function Search() {
                 <div id="resultsContainer">
                     {recipes.map((recipe) => (
                         <div key={recipe._id} className="recipeCard">
+                            <div className="imgContainer">
+                                {recipe.image?.url && (
+                                    <img src={recipe.image.url} alt={recipe.rcpName} />
+                                )}
+                            </div>
                             <h2>{recipe.rcpName}</h2>
                             <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} mins - Servings: {recipe.servings}</p>
                         </div>

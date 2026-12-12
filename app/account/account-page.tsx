@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePreferences, type ProfileImage } from "@/app/components/PreferencesProvider";
 import { DEFAULT_IMAGE_URL } from "@/lib/defaultImage";
 import { createAuthClient } from "better-auth/react";
+import { useRouter } from "next/navigation";
 
 const authClient = createAuthClient()
 
@@ -37,6 +38,8 @@ export default function Account() {
 
     const prefs = usePreferences();
     const saveDark = useRef(prefs.darkMode);
+
+    const router = useRouter()
 
     useEffect(() => { prefs.refresh(); }, [prefs.refresh]);
 
@@ -318,9 +321,13 @@ export default function Account() {
                                     <p>Likes</p>
                                 </div>
                                 <div className="rcpFavs">
-                                    <h3>0</h3>
+                                    <h2>0</h2>
                                     <p>Favourites</p>
                                 </div>
+                            </div>
+
+                            <div className="rcpButtons">
+                                <button className="editRcp" type="button" onClick={() => router.push(`/edit/${recipe._id}`)}>Edit recipe</button>
                             </div>
                         </div>
                     ))}
