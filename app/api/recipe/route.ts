@@ -84,21 +84,37 @@ export async function GET(request: NextRequest) {
     try{
         await dbConnect();
 
-        const params = request.nextUrl.searchParams.get('rcpId');
-        if(!params) {
-            return NextResponse.json({message: "No recipe specified"}, {status: 404})
-        } else if (!mongoose.isValidObjectId(params)) {
-            return NextResponse.json({message: "Invalid Recipe ID"})
+        const params = request.nextUrl.searchParams
+        const rcpId = params.get("rcpId")
+        const userId = params.get("userId")
+
+        if((!rcpId && !userId) || (rcpId && userId)) {
+            return NextResponse.json({message: "Please specify either a rcpId or userId"}, {status: 400})
         };
 
-        const result = await Recipe.findOne({ _id: params });
-        if (!result) {
-            return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
-        };
-        const steps = await Step.find({ rcpId: result._id })    
-
-        return NextResponse.json({result});
-        return NextResponse.json({result, steps});
+        switch (true) {
+            case !!rcpId: {
+                if (!mongoose.isValidObjectId(rcpId)) {
+                    return NextResponse.json({message: "Invalid Recipe ID"}, {status: 404})
+                }
+                const result = await Recipe.findOne({ _id: rcpId });
+                if (!result) {
+                    return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
+                }
+                const steps = await Step.find({ rcpId: result._id })
+                return NextResponse.json({result, steps});  
+            };
+            case !!userId: {
+                if (!mongoose.isValidObjectId(userId)) {
+                    return NextResponse.json({message: "Invalid User ID"}, {status: 404})
+                }
+                const result = await Recipe.find({ userId: userId })
+                if (!result) {
+                    return NextResponse.json({message: "No recipes with that userId"}, {status: 404})
+                }
+                return NextResponse.json({result})
+            }
+        }          
     } catch (err) {
         return NextResponse.json({message: "Internal Server Error"}, {status: 500})
     };

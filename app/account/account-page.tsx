@@ -259,12 +259,6 @@ export default function Account() {
                     <h1 className="title">Recipes you’re sharing</h1>
                     <p className="decription">Review performance, update a published recipe or pick up a draft exactly where you left it.</p>
                 </div>
-                
-                <div id="filter">
-                    <button id="all">All recipes</button>
-                    <button id="published">Published</button>
-                    <button id="drafts">Drafts</button>
-                </div>
 
                 <div className="rcpContainer">
                     <div className="rcp">
@@ -274,74 +268,16 @@ export default function Account() {
 
                         <div className="info">
                             <p>Status</p>
-                            <h2>This is a test.</h2>
-                            <p>By Test User - 10 mins - serves 2</p>
+                            <h2>*rcpDesc*</h2>
+                            <p>By *displayUsername* - *prepTime + cookTime* mins - serves *servings*</p>
                         </div>
 
                         <div className="rcpStats">
-                            <div className="rcpViews">
-                                <h3>0</h3>
-                                <p>Views</p>
+                            <div className="rcpLikes">
+                                <h3>*likes*</h3>
+                                <p>Likes</p>
                             </div>
-                            <div className="rcpSaves">
-                                <h3>0</h3>
-                                <p>Saves</p>
-                            </div>
-                        </div>
-
-                        <div className="rcpButtons">
-                            <button className="editRcp">Edit recipe</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="rcpContainer">
-                    <div className="rcp">
-                        <div className="imgContainer">
-                            <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
-                        </div>
-
-                        <div className="info">
-                            <p>Status</p>
-                            <h2>This is a test.</h2>
-                            <p>By Test User - 10 mins - serves 2</p>
-                        </div>
-
-                        <div className="rcpStats">
-                            <div className="rcpViews">
-                                <h3>0</h3>
-                                <p>Views</p>
-                            </div>
-                            <div className="rcpSaves">
-                                <h3>0</h3>
-                                <p>Saves</p>
-                            </div>
-                        </div>
-
-                        <div className="rcpButtons">
-                            <button className="editRcp">Edit recipe</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="rcpContainer">
-                    <div className="rcp">
-                        <div className="imgContainer">
-                            <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
-                        </div>
-
-                        <div className="info">
-                            <p>Status</p>
-                            <h2>This is a test.</h2>
-                            <p>By Test User - 10 mins - serves 2</p>
-                        </div>
-
-                        <div className="rcpStats">
-                            <div className="rcpViews">
-                                <h3>0</h3>
-                                <p>Views</p>
-                            </div>
-                            <div className="rcpSaves">
+                            <div className="rcpFavs">
                                 <h3>0</h3>
                                 <p>Saves</p>
                             </div>
