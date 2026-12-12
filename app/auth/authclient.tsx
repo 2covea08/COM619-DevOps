@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signIn, signUp } from "@/lib/actions/auth-actions";
+import { signIn, signUp, signInSocial } from "@/lib/actions/auth-actions";
 import { redirect, useRouter } from "next/navigation";
 
 export default function Auth() {
@@ -11,6 +11,16 @@ export default function Auth() {
     const [name, setName] = useState("");
     const [username, setUsername] = useState("");
     const router = useRouter();
+
+    const googleLogin = async () => {
+        try{
+            const url: string = await signInSocial()
+            router.push(url)
+        } catch(err) {
+            alert(err)
+        }
+    }
+
 
     const emailLogin = async (e: React.SubmitEvent) => {
         e.preventDefault()
@@ -81,6 +91,10 @@ export default function Auth() {
                         <button type="submit">
                             {isSignIn ? "Log in to Student Bites" : "Create a free account"}
                         </button> 
+                        <button type="button" className="google" onClick={googleLogin}>
+                            <img src="/github_sso.png" alt="Sign in with Github"></img>
+                            <span>Sign in with Github</span>
+                        </button>
                     </div>
                     <div id="cre">  
                         <button type="button" onClick={() => {
