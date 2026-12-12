@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 interface Recipe {
@@ -36,6 +36,14 @@ function SearchContent() {
     const [query, setQuery] = useState("");
     const [recipes, setRecipes] = useState<Recipe[]>([]);
     const [error, setError] = useState("");
+
+    useLayoutEffect(() => {
+        return () => {
+            setQuery("");
+            setRecipes([]);
+            setError("");
+        };
+    }, []);
 
 const searchHandler = async (term: string = query) => {
     setError("");
