@@ -62,6 +62,14 @@ const recipeSchema = new Schema({
         type: String,
         required: true,
         trim: true
+    },
+    image: {
+        url: { type: String },
+        publicId: { type: String }
+    },
+    private: {
+        type: Boolean,
+        default: false
     }
 }, {collection: "recipes", timestamps: true});
 

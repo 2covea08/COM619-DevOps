@@ -304,7 +304,7 @@ export default function Account() {
                     {recipes?.map((recipe) => (
                         <div className="rcp" key={recipe._id}>
                             <div className="imgContainer">
-                                <img className="ph" src={recipe.image?.url} alt={recipe.rcpDesc || "Recipe image"}/>
+                                <img className="ph" src={recipe.image?.url} alt={recipe.rcpDesc || "Recipe image"}></img>
                             </div>
 
                             <div className="info">

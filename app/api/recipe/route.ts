@@ -59,7 +59,9 @@ export async function POST(request: NextRequest) {
         confirm = await recipeData.save();
         } catch (err) {
             if (err instanceof mongoose.Error.ValidationError) {
-                return NextResponse.json({message: "Invalid Recipe Data"}, {status: 400})
+                console.error(err)
+                return NextResponse.json({message: err.message}, {status: 400})
+                // return NextResponse.json({message: "Invalid Recipe Data"}, {status: 400})
             }
         };
 
