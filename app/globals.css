@@ -627,8 +627,11 @@ body{
 }
 
 .rcpContainer{
-    height: 15vh;
+    height: auto;
     padding: 2vh;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
 }
 
 .rcp{

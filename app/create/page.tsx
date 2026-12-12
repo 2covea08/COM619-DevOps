@@ -1,7 +1,9 @@
 "use client";
 import { resumePluginState } from "next/dist/build/build-context";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ReactFormState } from "react-dom/client";
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 export default function Browse() {
     const [rcpTitle, setRcpTitle] = useState("");
@@ -24,6 +26,35 @@ export default function Browse() {
     const [steps, setSteps] = useState([{ stepNum: 1, instruction: "" }])
     const [submitted, setSubmitted] = useState(false)
 
+    const [imageFile, setImageFile] = useState<File | null>(null)
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+    const fileInputRef = useRef<HTMLInputElement>(null)
+
+    useEffect(() => {
+        return () => { if (previewUrl) URL.revokeObjectURL(previewUrl) }
+    }, [previewUrl])
+
+    const fileChosenHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0]
+        e.target.value = ""
+        if (!file) return
+        if (!["image/jpeg", "image/png"].includes(file.type)) {
+            alert("Please use a JPG or PNG")
+            return
+        }
+        if (file.size > MAX_IMAGE_SIZE) {
+            alert("Images can not be over 5MB")
+            return
+        }
+        setImageFile(file)
+        setPreviewUrl(URL.createObjectURL(file))
+    }
+
+    const removePhotoHandler = () => {
+        setImageFile(null)
+        setPreviewUrl(null)
+    }
+
     const addStepHandler = () => {
         setSteps([...steps, { stepNum: steps.length + 1, instruction: "" }])
     }
@@ -39,44 +70,54 @@ export default function Browse() {
             alert("Please accept the terms and conditions.")
             return
         }
+        if (!imageFile) {
+            alert("Please add a recipe photo.")
+            return
+        }
 
         setSubmitted(true)
 
-        const data = {
-            rcpName: rcpTitle,
-            rcpDesc: rcpDesc,
-            vegetarian,
-            vegan,
-            halal,
-            glutenfree: glutenfree,
-            dairyfree: dairyfree,
-            prepTime: Number(prepTime) || 0,
-            cookTime: Number(cookTime) || 0,
-            servings: Number(servings) || 0,
-            allergens: allergens,
-            ingredients: ingredients,
-            private: isPrivate,
-            steps: steps
-        }
-
         try {
-            const response = await fetch(`/api/recipe`, {
+            const form = new FormData()
+            form.append("file", imageFile)
+            const upload = await fetch("/api/recipe/image", { method: "POST", body: form })
+            const image = await upload.json()
+            if (!upload.ok) {
+                throw new Error(image.message || "Could not upload image.")
+            }
+
+            const data = {
+                rcpName: rcpTitle,
+                rcpDesc,
+                image,
+                vegetarian,
+                vegan,
+                halal,
+                glutenFree: glutenfree,
+                dairyFree: dairyfree,
+                prepTime: Number(prepTime) || 0,
+                cookTime: Number(cookTime) || 0,
+                servings: Number(servings) || 0,
+                allergens,
+                ingredients,
+                private: isPrivate,
+                steps
+            }
+
+            const response = await fetch("/api/recipe", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data)
             })
-
             const result = await response.json()
-
             if (!response.ok) {
                 throw new Error(result.message || "Failed to POST.")
             }
 
             alert(result.message)
-        } catch(error: any) {
+        } catch (error) {
             console.error("POST error: ", error)
+            alert(error instanceof Error ? error.message : "Could not save recipe.")
         } finally {
             setSubmitted(false)
         }
@@ -111,10 +152,13 @@ export default function Browse() {
                     <div id="rcpPhoto">
                         <p>Recipe Photo*</p>
                         <div className="imgContainer">
-                            <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
+                            {previewUrl && <img className="ph" src={previewUrl} alt="Recipe preview" />}
                         </div>
-                        <button>Change Photo</button>
-                        <button>Remove Photo</button>
+                        <input ref={fileInputRef} type="file" accept="image/png,image/jpeg" hidden onChange={fileChosenHandler} />
+                        <button type="button" onClick={() => fileInputRef.current?.click()}>
+                            {imageFile ? "Change Photo" : "Add Photo"}
+                        </button>
+                        <button type="button" onClick={removePhotoHandler}>Remove Photo</button>
                     </div>
                 </div>
             </div>

@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ message: "No file provided" }, { status: 400 });
         }
         if(!ALLOWED_TYPES.includes(file.type)) {
-            return NextResponse.json({ message: "Please use a JPG or PNG file" });
+            return NextResponse.json({ message: "Please use a JPG or PNG file" }, { status: 400 });
         }
         if(file.size > MAX_SIZE) {
             return NextResponse.json({ message: "Image must be 5MB or smaller" }, { status: 400 });

@@ -2,6 +2,19 @@
 import { useEffect, useRef, useState } from "react";
 import { usePreferences, type ProfileImage } from "@/app/components/PreferencesProvider";
 import { DEFAULT_IMAGE_URL } from "@/lib/defaultImage";
+import { createAuthClient } from "better-auth/react";
+
+const authClient = createAuthClient()
+
+type UserRecipe = {
+    _id: string;
+    rcpDesc?: string;
+    image?: { url?: string };
+    prepTime?: number;
+    cookTime?: number;
+    servings?: number;
+    likes?: number;
+}
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
@@ -147,6 +160,29 @@ export default function Account() {
     const [emails , setEmails] = useState(false);
     const [activity, setActivity] = useState(false);
 
+    const { data: session } = authClient.useSession()
+    const userId = session?.user.id
+    const [recipes, setRecipes] = useState<UserRecipe[] | null>(null)
+    const [recipeError, setRecipeError] = useState("")
+
+    useEffect(() => {
+        if (!userId) return
+        async function loadRecipes(id: string) {
+            const res = await fetch(`/api/recipe?userId=${encodeURIComponent(id)}`, { cache: "no-store" })
+            if (!res.ok) throw new Error(`Recipe request failed: ${res.status}`)
+            const data = await res.json()
+            setRecipes(data.result)
+            setRecipeError("")
+        }
+
+        loadRecipes(userId).catch((err) => {
+            console.error(err)
+            setRecipeError("Could not load recipes")
+        })
+    }, [userId])
+
+    const totalLikes = recipes?.reduce((sum, r) => sum + (r.likes ?? 0), 0)
+
     return(
         <div id="main" className="accountMain">
             <div id="statsSect">
@@ -163,11 +199,11 @@ export default function Account() {
                     </div>
                     <div id="stats">
                         <div id="recipe">
-                            <h2>No.</h2>
+                            <h2>{recipes?.length ?? "–"}</h2>
                             <p>Recipes</p>
                         </div>
                         <div id="likes">
-                            <h2>No.</h2>
+                            <h2>{totalLikes ?? "–"}</h2>
                             <p>Likes</p>
                         </div>
                     </div>
@@ -261,32 +297,33 @@ export default function Account() {
                 </div>
 
                 <div className="rcpContainer">
-                    <div className="rcp">
-                        <div className="imgContainer">
-                            <img className="ph" src="images/placeholder.png" alt="Placeholder image."></img>
-                        </div>
-
-                        <div className="info">
-                            <p>Status</p>
-                            <h2>*rcpDesc*</h2>
-                            <p>By *displayUsername* - *prepTime + cookTime* mins - serves *servings*</p>
-                        </div>
-
-                        <div className="rcpStats">
-                            <div className="rcpLikes">
-                                <h3>*likes*</h3>
-                                <p>Likes</p>
+                    {recipeError && <p role="status">{recipeError}</p>}
+                    {!recipeError && recipes === null && <p role="status">Loading your recipes</p>}
+                    {recipes?.length === 0 && <p>You haven&apos;t shared any recipes yet.</p>}
+                    
+                    {recipes?.map((recipe) => (
+                        <div className="rcp" key={recipe._id}>
+                            <div className="imgContainer">
+                                <img className="ph" src={recipe.image?.url} alt={recipe.rcpDesc || "Recipe image"}/>
                             </div>
-                            <div className="rcpFavs">
-                                <h3>0</h3>
-                                <p>Saves</p>
+
+                            <div className="info">
+                                <h2>{recipe.rcpDesc}</h2>
+                                <p>By {showName} - {(recipe.prepTime ?? 0) + (recipe.cookTime ?? 0)} mins - serves {recipe.servings ?? 1}</p>
+                            </div>
+
+                            <div className="rcpStats">
+                                <div className="rcpLikes">
+                                    <h2>{recipe.likes ?? 0}</h2>
+                                    <p>Likes</p>
+                                </div>
+                                <div className="rcpFavs">
+                                    <h3>0</h3>
+                                    <p>Favourites</p>
+                                </div>
                             </div>
                         </div>
-
-                        <div className="rcpButtons">
-                            <button className="editRcp">Edit recipe</button>
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
 

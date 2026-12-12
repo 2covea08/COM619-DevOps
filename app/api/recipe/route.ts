@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
             rcpDesc: data.rcpDesc,
             image: {
                 url: data.image.url,
-                publicId: data.image.public_id
+                publicId: data.image.publicId
             },
             vegetarian: data.vegetarian! || false,
             vegan: data.vegan! || false,
