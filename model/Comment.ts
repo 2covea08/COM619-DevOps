@@ -9,7 +9,11 @@ const commentSchema = new Schema ({
     rcpId: {
         type: mongoose.Types.ObjectId,
         ref: 'Recipe',
-        required: true
+    },
+    commentId: {
+        type: Number,
+        required: true,
+        unique: true
     },
     comment: {
         type: String,

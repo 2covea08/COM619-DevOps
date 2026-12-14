@@ -72,3 +72,7 @@
 |---|---|
 | DELETE | Deletes comment with corresponding ObjectID |
 | PATCH | Updates comment with corresponding ObjectID, requires comment field |
+
+# COM619-DevOps
+## Front End - Zac & Ethan
+## Back End - Layne & Ash

@@ -29,7 +29,6 @@ export default function Navigation({ session }: { session: Session | null }) {
                     </button>
                     <div className="ddmContent">
                         {<Link href="/search">Search</Link>}
-                        <a>Trending</a>
                     </div>
                 </div>
                 <div className="ddmContainer">
