@@ -94,6 +94,22 @@
 | POST | Request contains rcpId, adds to favourites database the userId and rcpId |
 | GET | Finds all entries in favourites collection with corresponding userId and populates JSON with each recipe |
 
+## Like
+
+**Endpoint**: `api/recipe/like`
+
+**METHOD**: POST
+
+**Authentication Required**: Yes
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| rcpId | ObjectID | Yes | rcpId from the database |
+
+**Description**: Likes/unlikes specified recipe, returns amount of likes. Stores users that liked recipe in array.
+
+**NOTE**: Current implementation not scalable due to MongoDB 16MiB document limit. Still valid for this project due to the small scale of users. 
+
 ## Comment
 
 **Endpoint**: `api/recipe/comment`

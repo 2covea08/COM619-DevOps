@@ -16,3 +16,10 @@ export const profileLimit = new Ratelimit({
     analytics: true,
     prefix: "ratelimit:profile"
 })
+
+export const likeLimit = new Ratelimit({
+    redis,
+    limiter: Ratelimit.slidingWindow(10, "30 s"),
+    analytics: true,
+    prefix: "ratelimit:like"
+})

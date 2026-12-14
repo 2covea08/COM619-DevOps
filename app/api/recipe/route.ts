@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
             rcpDesc: data.rcpDesc,
             image: {
                 url: data.image.url,
-                publicId: data.image.public_id
+                publicId: data.image.publicId
             },
             vegetarian: data.vegetarian! || false,
             vegan: data.vegan! || false,
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
         confirm = await recipeData.save();
         } catch (err) {
             if (err instanceof mongoose.Error.ValidationError) {
-                return NextResponse.json({message: "Invalid Recipe Data"}, {status: 400})
+                return NextResponse.json({message: "Invalid Recipe Data", err}, {status: 400})
             }
         };
 
@@ -83,6 +83,7 @@ export async function POST(request: NextRequest) {
 export async function GET(request: NextRequest) {
     try{
         await dbConnect();
+        const session = await auth.api.getSession({headers: await headers()})
 
         const params = request.nextUrl.searchParams
         const rcpId = params.get("rcpId")
@@ -97,9 +98,11 @@ export async function GET(request: NextRequest) {
                 if (!mongoose.isValidObjectId(rcpId)) {
                     return NextResponse.json({message: "Invalid Recipe ID"}, {status: 404})
                 }
-                const result = await Recipe.findOne({ _id: rcpId });
+                const result = await Recipe.findOne({ _id: rcpId});
                 if (!result) {
                     return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
+                } else if (session?.user.id != result.userId.toString() && result.private == true) {
+                    return NextResponse.json({message: "Recipe is private"}, {status: 400})
                 }
                 const steps = await Step.find({ rcpId: result._id })
                 return NextResponse.json({result, steps});  
@@ -108,8 +111,14 @@ export async function GET(request: NextRequest) {
                 if (!mongoose.isValidObjectId(userId)) {
                     return NextResponse.json({message: "Invalid User ID"}, {status: 404})
                 }
-                const result = await Recipe.find({ userId: userId })
-                if (!result) {
+                const result = await Recipe.find({ 
+                    userId: userId,
+                    $or: [
+                        { private: { $ne: true }},
+                        { userId: session?.user.id }
+                    ]
+                 })
+                if (result.length == 0) {
                     return NextResponse.json({message: "No recipes with that userId"}, {status: 404})
                 }
                 return NextResponse.json({result})

@@ -64,11 +64,10 @@
             default: "No allergens specified",
             trim: true
         },
-        likes: {
-            type: Number,
-            default: 0,
-            min: 0
-        },
+        likes: [{
+            type: Schema.Types.ObjectId,
+            default: []
+        }],
         ingredients: {
             type: String,
             required: true,
