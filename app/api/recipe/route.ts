@@ -60,8 +60,7 @@ export async function POST(request: NextRequest) {
         } catch (err) {
             if (err instanceof mongoose.Error.ValidationError) {
                 console.error(err)
-                return NextResponse.json({message: err.message}, {status: 400})
-                // return NextResponse.json({message: "Invalid Recipe Data"}, {status: 400})
+                return NextResponse.json({message: "Invalid Recipe Data", err}, {status: 400})
             }
         };
 
@@ -89,6 +88,7 @@ export async function GET(request: NextRequest) {
         const params = request.nextUrl.searchParams
         const rcpId = params.get("rcpId")
         const userId = params.get("userId")
+        const session = await auth.api.getSession({headers: await headers()})
 
         if((!rcpId && !userId) || (rcpId && userId)) {
             return NextResponse.json({message: "Please specify either a rcpId or userId"}, {status: 400})
@@ -102,16 +102,25 @@ export async function GET(request: NextRequest) {
                 const result = await Recipe.findOne({ _id: rcpId });
                 if (!result) {
                     return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
+                } else if (session?.user.id != result.userId.toString() && result.private == true) {
+                    return NextResponse.json({message: "Recipe is private"}, {status: 400})
                 }
                 const steps = await Step.find({ rcpId: result._id })
-                return NextResponse.json({result, steps});  
-            };
+                return NextResponse.json({result, steps}); 
+            }
+
             case !!userId: {
                 if (!mongoose.isValidObjectId(userId)) {
                     return NextResponse.json({message: "Invalid User ID"}, {status: 404})
                 }
-                const result = await Recipe.find({ userId: userId })
-                if (!result) {
+                const result = await Recipe.find({ 
+                    userId: userId,
+                    $or: [
+                        { private: { $ne: true }},
+                        { userId: session?.user.id }
+                    ]
+                 })
+                if (result.length == 0) {
                     return NextResponse.json({message: "No recipes with that userId"}, {status: 404})
                 }
                 return NextResponse.json({result})
