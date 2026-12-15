@@ -8,23 +8,23 @@ import { useParams } from 'next/navigation';
 type Recipe = {
   _id: string;
   rcpName: string;
-  rcpDesc?: string;
-  image?: string;
+  rcpDesc: string;
+  image?: {url?: string};
   ingredients: string | string[];
   steps?: string | string[];
-  tip?: string;
-  vegetarian?: boolean;
-  vegan?: boolean;
-  halal?: boolean;
-  glutenFree?: boolean;
-  dairyFree?: boolean;
-  prepTime?: number;
-  cookTime?: number;
-  servings?: number;
-  allergens?: string;
-  likes?: number;
-  authorName?: string;
-  isFavourite?: boolean;
+  tip: string;
+  vegetarian: boolean;
+  vegan: boolean;
+  halal: boolean;
+  glutenFree: boolean;
+  dairyFree: boolean;
+  prepTime: number;
+  cookTime: number;
+  servings: number;
+  allergens: string;
+  likes: number;
+  authorName: string;
+  isFavourite: boolean;
 };
 
 type Status = 'loading' | 'success' | 'notFound' | 'error';
@@ -181,7 +181,7 @@ export default function RecipePage() {
               <section id="rcpHero">
                 <div className="heroImage">
                   <img
-                    src={recipe.image || '/images/placeholder.png'}
+                    src={recipe.image?.url || '/images/placeholder.png'}
                     alt={recipe.rcpName}
                   />
                 </div>
@@ -233,10 +233,6 @@ export default function RecipePage() {
               </section>
 
               <div className="tabs">
-                <div>
-                  <a href="#ingredients">Ingredients</a>
-                  <a href="#steps">Method</a>
-                </div>
                 {recipe.likes !== undefined && (
                   <span className="likes">{recipe.likes} likes</span>
                 )}
@@ -245,7 +241,6 @@ export default function RecipePage() {
               <section id="rcpBody">
                 <aside id="ingredients">
                   <h2>Ingredients</h2>
-                  <p className="hint">Tick off what you already have</p>
 
                   {ingredients.length === 0 ? (
                     <p>No ingredients listed.</p>

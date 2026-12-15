@@ -2,6 +2,7 @@ import dbConnect from "@/lib/mongodb";
 import Recipe from "@/model/Recipe";
 import mongoose from "mongoose";
 import { NextResponse, NextRequest } from "next/server";
+import Step from "@/model/Steps";
 
 export async function GET(
     request: NextRequest,
@@ -22,7 +23,13 @@ export async function GET(
             return NextResponse.json({ message: "Recipe not fount" }, { status: 404 })
         }
 
-        return NextResponse.json({ ...recipe, likes: recipe.likes?.length ?? 0 })
+        const steps = await Step.find({ rcpId: id }).sort({ stepNum: 1 }).lean()
+
+        return NextResponse.json({
+            ...recipe,
+            likes: recipe.likes?.length ?? 0,
+            steps: steps.map((s) => String(s.instruction ?? ""))
+        })
     } catch (err) {
         console.log(err)
         return NextResponse.json({ message: "Server error" }, { status: 500 })
