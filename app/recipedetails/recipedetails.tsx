@@ -90,7 +90,7 @@ export default function RecipePage() {
 
   async function toggleSaved() {
     const wasSaved = saved;
-    setSaved(!wasSaved); // optimistic
+    setSaved(!wasSaved);
     try {
       const res = await fetch(`${FAVOURITES_ENDPOINT}/${id}`, {
         method: wasSaved ? 'DELETE' : 'POST',
