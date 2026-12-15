@@ -36,6 +36,8 @@ export default function Account() {
     const [profileStatus, setProfileStatus] = useState("");
     const [prefStatus, setPrefStatus] = useState("");
 
+    const [favCounts, setFavCounts] = useState<Record<string, number>>({})
+
     const prefs = usePreferences();
     const saveDark = useRef(prefs.darkMode);
 
@@ -184,6 +186,16 @@ export default function Account() {
         })
     }, [userId])
 
+    useEffect(() => {
+        if (!userId) return
+        async function loadFavCounts() {
+            const res = await fetch("/api/recipe/favourite/counts", { cache: "no-store" })
+            if (!res.ok) return
+            setFavCounts(await res.json())
+        }
+        loadFavCounts().catch(console.error)
+    }, [userId])
+
     const totalLikes = recipes?.reduce((sum, r) => sum + (r.likes?.length ?? 0), 0)
 
     return(
@@ -321,7 +333,7 @@ export default function Account() {
                                     <p>Likes</p>
                                 </div>
                                 <div className="rcpFavs">
-                                    <h2>0</h2>
+                                    <h2>{favCounts[recipe._id] ?? 0}</h2>
                                     <p>Favourites</p>
                                 </div>
                             </div>

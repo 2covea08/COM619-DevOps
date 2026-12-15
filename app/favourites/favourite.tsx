@@ -21,6 +21,7 @@ type Recipe = {
   likes: number;
   ingredients: string;
   authorName?: string;
+  image?: { url?: string }
 };
 
 type Status = 'loading' | 'success' | 'error';
@@ -70,9 +71,11 @@ export default function FavouritesPage() {
     const previous = recipes;
     setRecipes((current) => current.filter((r) => r._id !== id));
     try {
-      const res = await fetch(`${FAVOURITES_ENDPOINT}/${id}`, {
+      const res = await fetch(FAVOURITES_ENDPOINT, {
         method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
+        body: JSON.stringify({ rcpId: id }),
       });
       if (!res.ok) throw new Error();
     } catch {
@@ -149,24 +152,35 @@ export default function FavouritesPage() {
           {visibleRecipes.map((recipe) => (
             <div className="recipe" key={recipe._id}>
               <div className="imgContainer">
-                <img className="ph1" src="/images/placeholder.png" alt={recipe.rcpName} />
+                <img
+                  className="ph1"
+                  src={recipe?.image?.url || '/SB_Logo_2.png'}
+                  alt={recipe.rcpName}
+                />
               </div>
               <div className="info">
-                <button onClick={() => toggleFavourite(recipe._id)}>☆ Saved</button>
                 <h2>
-                  <Link href={`/recipes/${recipe._id}`}>{recipe.rcpName}</Link>
+                  <Link href={`/recipedetails/${recipe._id}`} className="cardLink">
+                    {recipe.rcpName}
+                  </Link>
                 </h2>
                 <p>
                   {recipe.authorName ? `By ${recipe.authorName} - ` : ''}
                   {recipe.prepTime + recipe.cookTime} mins - serves {recipe.servings}
                 </p>
+                <button
+                  type="button"
+                  className="favButton saved"
+                  aria-pressed="true"
+                  onClick={() => toggleFavourite(recipe._id)}
+                >
+                  ★ Saved
+                </button>
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      <div id="footer">This is a footer</div>
     </>
   );
 }

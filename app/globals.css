@@ -280,7 +280,7 @@ body{
 /* Index */
 #main{
     background: var(--cont-color);
-    height: 75vh;
+    height: auto;
     margin: 0;
 }
 
@@ -960,4 +960,41 @@ body{
 
 .recipe h2, .recipe p{
     margin-left: 0;
+}
+
+.searchError {
+    text-align: center;
+    font-size: 2rem;
+    margin: 1.5rem auto;
+    max-width: 600px;
+    color: red;
+    font-weight: 500;
+}
+
+.favButton {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.favButton.saved {
+    background: #ffe9a8;
+    border-color: #e0b400;
+}
+
+.recipe {
+    position: relative;
+}
+
+.recipe .cardLink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.recipe .favButton {
+    position: relative;
+    z-index: 1;
 }

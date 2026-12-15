@@ -27,6 +27,7 @@ export default function Index() {
     const [search, setSearch] = useState("");
     const [random, setRandom] = useState<Recipe[]>([])
     const [load, setLoad] = useState(true)
+    const [savedIds, setSavedIds] = useState<Set<string>>(new Set())
 
     const router = useRouter();
 
@@ -49,8 +50,50 @@ export default function Index() {
         }
     }
 
+    const toggleSaved = async (recipeId: string) => {
+        const wasSaved = savedIds.has(recipeId)
+
+        setSavedIds((current) => {
+            const next = new Set(current);
+            if (wasSaved) next.delete(recipeId);
+            else next.add(recipeId);
+            return next;
+        });
+
+        try {
+            const res = await fetch("/api/recipe/favourite", {
+                method: wasSaved ? "DELETE" : "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ rcpId: recipeId })
+            })
+            if (!res.ok) throw new Error(String(res.status))
+        } catch {
+            setSavedIds((current) => {
+                const next = new Set(current);
+                if (wasSaved) next.add(recipeId);
+                else next.delete(recipeId);
+                return next;
+            });
+        }
+    }
+
     useEffect(() => {
         getPopular()
+    }, [])
+
+    useEffect(() => {
+        const loadFavourites = async () => {
+            try {
+                const res = await fetch("/api/recipe/favourite", { credentials: "include" })
+                if (!res.ok) return
+                const data = await res.json()
+                setSavedIds(new Set(data.filter(Boolean).map((r: Recipe) => r._id)))
+            } catch {
+
+            }
+        }
+        loadFavourites()
     }, [])
     
     return (
@@ -71,6 +114,18 @@ export default function Index() {
                             <h2>{recipe.rcpName}</h2>
                             <p>Prep Time: {recipe.prepTime ?? 0} mins - Cook Time: {recipe.cookTime ?? 0} mins - Serves: {recipe.servings ?? "0"}</p>
                         </div>
+                        <button
+                            type="button"
+                            className={`favButton ${savedIds.has(recipe._id) ? "saved" : ""}`}
+                            aria-pressed={savedIds.has(recipe._id)}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggleSaved(recipe._id)
+                            }}
+                        >
+                            {savedIds.has(recipe._id) ? "★ Saved" : "☆ Save recipe"}
+                        </button>
                     </Link>
                 ))}
             </div>

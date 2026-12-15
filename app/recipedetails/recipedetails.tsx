@@ -67,7 +67,6 @@ export default function RecipePage() {
         const data = await res.json();
         const found: Recipe = data.recipe ?? data;
         setRecipe(found);
-        setSaved(Boolean(found.isFavourite));
         setStatus('success');
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
@@ -79,6 +78,36 @@ export default function RecipePage() {
     return () => controller.abort();
   }, [id]);
 
+  useEffect(() => {
+    if (!id) return;
+    async function loadSaved() {
+        try {
+            const res = await fetch(FAVOURITES_ENDPOINT, { credentials: 'include' });
+            if (!res.ok) return;
+            const data: { _id: string }[] = await res.json();
+            setSaved(data.some((r) => r && r._id === id));
+        } catch {
+            // ignore
+        }
+    }
+    loadSaved();
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return
+    async function loadSaved() {
+      try {
+        const res = await fetch(FAVOURITES_ENDPOINT, { credentials: 'include' })
+        if (!res.ok) return
+        const data: { _id: string }[] = await res.json()
+        setSaved(data.some((r) => r && r._id === id))
+      } catch {
+
+      }
+    }
+    loadSaved()
+  }, [])
+
   function toggleHave(index: number) {
     setHave((current) => {
       const next = new Set(current);
@@ -89,17 +118,19 @@ export default function RecipePage() {
   }
 
   async function toggleSaved() {
-    const wasSaved = saved;
-    setSaved(!wasSaved);
-    try {
-      const res = await fetch(`${FAVOURITES_ENDPOINT}/${id}`, {
-        method: wasSaved ? 'DELETE' : 'POST',
-        credentials: 'include',
-      });
-      if (!res.ok) throw new Error();
-    } catch {
-      setSaved(wasSaved);
-    }
+      const wasSaved = saved;
+      setSaved(!wasSaved);
+      try {
+          const res = await fetch(FAVOURITES_ENDPOINT, {
+              method: wasSaved ? 'DELETE' : 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ rcpId: id }),
+          });
+          if (!res.ok) throw new Error();
+      } catch {
+          setSaved(wasSaved);
+      }
   }
 
   const diet = recipe

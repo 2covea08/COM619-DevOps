@@ -14,7 +14,7 @@ export async function GET(
             return NextResponse.json({ message: "Invalid recipe ID" }, { status: 400 })
         }
 
-        await dbConnect
+        await dbConnect()
 
         const recipe = await Recipe.findOne({ _id: id, private: {$ne: true} }).select("-userId -image.publicId").lean()
 

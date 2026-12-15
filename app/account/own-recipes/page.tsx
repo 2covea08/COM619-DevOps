@@ -77,7 +77,7 @@ export default function OwnRecipes() {
                                 </div>
                                 <div className="rcpFavs">
                                     <h3>0</h3>
-                                    <p>Saves</p>
+                                    <p>Favourites</p>
                                 </div>
                             </div>
 
