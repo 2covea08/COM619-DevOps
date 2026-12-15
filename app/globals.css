@@ -179,7 +179,7 @@ body{
     margin-top: 25px;
 }
 
-.wrap button{
+.wrap button:not(.google){
     width: 100%;
     padding: 12px 14px;
     font-size: 1rem;
@@ -187,6 +187,35 @@ body{
     background:#29402E ;
     color: white;
 }
+
+.wrap .google {
+    width: 100%;
+    height: 70px;
+    margin-top: 20px;
+    padding: 0 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: #FFFFFF;
+    color: #1F1F1F;
+    border: 1px solid #747775;
+    border-radius: 4px;
+
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.google img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
 #rm{
     color:#697066
 }

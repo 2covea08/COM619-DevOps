@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
         };
         
 
-        const popular = await Recipe.find().sort({likes: -1}).limit(quantity)
+        const popular = await Recipe.find().sort({"likes":-1}).limit(quantity)
         if(popular.length == 0) {
             return NextResponse.json({message: "Invalid Request"}, {status: 404})
         }
