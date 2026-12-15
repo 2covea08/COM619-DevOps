@@ -119,41 +119,6 @@ export default function RecipePage() {
   const totalTime = prep + cook;
 
   return (
-    <>
-      <div id="header">
-        <div id="title">
-          <Link href="/">
-            <img className="ph1" src="/images/SB_Logo_2.png" alt="Site logo" />
-          </Link>
-        </div>
-
-        <div id="navbar">
-          <div className="ddmContainer">
-            <button className="ddmButton">
-              Meals <i className="fa fa-caret-down"></i>
-            </button>
-            <div className="ddmContent">
-              <Link href="/browse">Search</Link>
-              <a>Trending</a>
-              <a>Easy</a>
-              <a>'Gourmet'</a>
-            </div>
-          </div>
-          <div className="ddmContainer">
-            <button className="ddmButton">
-              Account <i className="fa fa-caret-down"></i>
-            </button>
-            <div className="ddmContent">
-              <a>My Recipes</a>
-              <Link href="/favourites">Favourite Recipes</Link>
-              <Link href="/account">View Profile</Link>
-              <Link href="/login">Login/Logout</Link>
-              <Link href="/signup">Sign-Up</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div id="main">
         <div className="wrap">
           {status === 'loading' && (
@@ -300,8 +265,5 @@ export default function RecipePage() {
           )}
         </div>
       </div>
-
-      <div id="footer">This is a footer</div>
-    </>
   );
 }

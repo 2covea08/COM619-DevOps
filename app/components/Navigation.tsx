@@ -38,7 +38,7 @@ export default function Navigation({ session }: { session: Session | null }) {
                     <div className="ddmContent">
                         {session && <a>{session.user.username}</a>}
                         {session && <Link href="/account/own-recipes">My Recipies</Link>}
-                        <a>Favorite Recipes</a>
+                        {session && <Link href="/favourites">Favorite Recipes</Link>}
                         {session && <Link href="/account">View Profile</Link>}
                         {session && <Link href="/create">Create Recipe</Link>}
                         {!session && <Link href={'/auth'}>Login</Link>}
