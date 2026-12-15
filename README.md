@@ -25,6 +25,8 @@ This project is a proof-of-concept **recipe-sharing web application**, built as 
 
 Guest users can view recipes, and view profiles of users as well as the recipes they have created. They can search for recipes using a query, as well as filter their search (e.g. "Vegan", "gluten free"). They can get a list of the most popular recipes ordered by the number of likes.
 
+Authenticated users can create and update recipes, including adding an image to the recipe using Cloudinary. They can edit their profile, allowing them to add a profile picture, bio, and set preferences such as dark mode and preferred units. Users can like and/or favourite recipes and view their list of favourited recipes. They can also leave comments on recipes, as well as update previously made comments.
+
 The key outcome is a repeatable, automated path from a commit on a developer's machine to a tested, deployed application, supported by lightweight but consistent team processes.
 
 ---
