@@ -308,7 +308,7 @@ body{
 }
 
 #rcpContainer{
-    height: 40vh;
+    height: auto;
     display: flex;
     justify-content: space-evenly;
     align-items: center;

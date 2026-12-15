@@ -14,7 +14,7 @@ type UserRecipe = {
     prepTime?: number;
     cookTime?: number;
     servings?: number;
-    likes?: number;
+    likes?: [];
 }
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024
@@ -184,7 +184,7 @@ export default function Account() {
         })
     }, [userId])
 
-    const totalLikes = recipes?.reduce((sum, r) => sum + (r.likes ?? 0), 0)
+    const totalLikes = recipes?.reduce((sum, r) => sum + (r.likes?.length ?? 0), 0)
 
     return(
         <div id="main" className="accountMain">
@@ -317,7 +317,7 @@ export default function Account() {
 
                             <div className="rcpStats">
                                 <div className="rcpLikes">
-                                    <h2>{recipe.likes ?? 0}</h2>
+                                    <h2>{recipe.likes?.length ?? 0}</h2>
                                     <p>Likes</p>
                                 </div>
                                 <div className="rcpFavs">

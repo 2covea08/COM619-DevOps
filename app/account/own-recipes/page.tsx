@@ -12,7 +12,7 @@ type UserRecipe = {
     prepTime?: number;
     cookTime?: number;
     servings?: number;
-    likes?: number;
+    likes?: [];
 };
 
 export default function OwnRecipes() {
@@ -72,7 +72,7 @@ export default function OwnRecipes() {
 
                             <div className="rcpStats">
                                 <div className="rcpLikes">
-                                    <h3>{recipe.likes ?? 0}</h3>
+                                    <h3>{recipe.likes?.length ?? 0}</h3>
                                     <p>Likes</p>
                                 </div>
                                 <div className="rcpFavs">
