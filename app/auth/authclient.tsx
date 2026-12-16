@@ -42,7 +42,7 @@ export default function Auth() {
                     );
                     return;
                 }
-            } router.push("/")
+            } router.push("/index")
         } catch(err) {
             console.error("Authentication error:", err);
             setError(

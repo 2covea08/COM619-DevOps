@@ -5,12 +5,10 @@ import Recipe from "@/model/Recipe";
 
 export async function GET(request: NextRequest) {
     try {
-        await dbConnect();
+        await dbConnect()
 
-        const params = request.nextUrl.searchParams;
-        if (!params) {
-            return NextResponse.json({message: "Please provide a search query"}, {status: 404});
-        }
+        const params = request.nextUrl.searchParams
+        
         const query = params.get('query')
         if (!query) {
             return NextResponse.json({message: "Please provide a search query"}, {status: 404});

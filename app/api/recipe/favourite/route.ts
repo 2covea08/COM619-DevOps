@@ -17,6 +17,9 @@ export async function POST(request: NextRequest) {
 
         const data = await request.json();
         const recipe = data.rcpId;
+        if (!recipe || !mongoose.isValidObjectId(recipe)) {
+            return NextResponse.json({ message: "Invalid recipe ID" }, { status: 400 })
+        }
         const rcpExists = await Recipe.exists({
             _id: recipe
         });
@@ -25,25 +28,13 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({message: "Recipe not found"}, {status: 404});
         }
 
-        const check = await Favourite.findOne({
-            userId: session.user.id,
-            rcpId: recipe
-        });
+        await Favourite.updateOne(
+            { userId: session.user.id, rcpId: recipe },
+            { $setOnInsert: { userId: new mongoose.Types.ObjectId(session.user.id), rcpId: recipe } },
+            { upsert: true }
+        )
 
-        if (check) {
-            await Favourite.deleteOne({
-                _id: check._id
-            });
-
-            return NextResponse.json({message: "Recipe unfavourited", })
-        } else {
-            await Favourite.create({
-            userId: new mongoose.Types.ObjectId(session.user.id),
-            rcpId: recipe
-            });
-
-            return NextResponse.json({message: "Recipe favourited successfully!"}, {status: 201});
-        }
+        return NextResponse.json({message: "Recipe favourited successfully!"}, {status: 201});
 
     } catch (err) {
         console.log(err)
@@ -69,5 +60,35 @@ export async function GET() {
     } catch (err) {
         console.log(err)
         return NextResponse.json({message: "Internal Server Error"}, {status: 500});
+    }
+}
+
+export async function DELETE(request: NextRequest) {
+    try {
+        await dbConnect()
+
+        const session = await auth.api.getSession({ headers: await headers() })
+        if (!session) {
+            return NextResponse.json({ message: "Unauthorized" }, { status: 401 })
+        }
+
+        const { rcpId } = await request.json()
+        if (!rcpId || !mongoose.isValidObjectId(rcpId)) {
+            return NextResponse.json({ message: "Invalid recipe ID" }, { status: 400 })
+        }
+
+        const result = await Favourite.deleteOne({
+            userId: session.user.id,
+            rcpId: rcpId
+        })
+
+        if (result.deletedCount === 0) {
+            return NextResponse.json({ message: "Favourite not found" }, { status: 404 })
+        }
+
+        return NextResponse.json({ message: "Recipe unfavourited" })
+    } catch (err) {
+        console.log(err)
+        return NextResponse.json({ message: "Internal server error" }, { status: 500 })
     }
 }

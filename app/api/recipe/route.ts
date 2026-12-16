@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
         if (!session) {
             return NextResponse.json({message: "Unauthorized"}, {status: 401})
         };
-        
+
         const data = await request.json();
 
         if (!data.steps) {
@@ -133,40 +133,51 @@ export async function DELETE(request: NextRequest) {
     try {
         await dbConnect();
 
-        const params = request.nextUrl.searchParams.get('rcpId');
-        if(!params) {
-            return NextResponse.json({message: "No recipe specified"}, {status: 404})
-        } else if (!mongoose.isValidObjectId(params)) {
-            return NextResponse.json({message: "Invalid Recipe ID"})
+        const params = request.nextUrl.searchParams
+        const rcpId = params.get("rcpId")
+        const userId = params.get("userId")
+        const session = await auth.api.getSession({headers: await headers()})
+
+        if((!rcpId && !userId) || (rcpId && userId)) {
+            return NextResponse.json({message: "Please specify either a rcpId or userId"}, {status: 400})
         };
 
-        const session = await auth.api.getSession();
-        if (!session) {
-            return NextResponse.json({message: "Unauthorized"})
-        };
+        switch (true) {
+            case !!rcpId: {
+                if (!mongoose.isValidObjectId(rcpId)) {
+                    return NextResponse.json({message: "Invalid Recipe ID"}, {status: 404})
+                }
+                const result = await Recipe.findOne({ _id: rcpId });
+                if (!result) {
+                    return NextResponse.json({message: "No recipe with that ID"}, {status: 404})
+                } else if (session?.user.id != result.userId.toString() && result.private == true) {
+                    return NextResponse.json({message: "Recipe is private"}, {status: 400})
+                }
+                const steps = await Step.find({ rcpId: result._id })
+                return NextResponse.json({result, steps}); 
+            }
 
-        const result = await Recipe.findOne({ _id: params});
-        const userId = session.user.id;
-        if (!result) {
-            return NextResponse.json({message: "Recipe not found"}, {status: 404})
-        } else if (result.userId.toString() != userId) {
-            return NextResponse.json({message: "Cannot delete recipe: Unauthorized"})
-        };
-
-        const recipe = await Recipe.deleteOne({
-            _id: params,
-            userId: userId
-        });
-        if (recipe.deletedCount === 0) {
-            return NextResponse.json({message: "Recipe not found"}, {status: 404})
-        }; 
-
-        return NextResponse.json({message: "Recipe deleted successfully!"}, {status: 200});
-
+            case !!userId: {
+                if (!mongoose.isValidObjectId(userId)) {
+                    return NextResponse.json({message: "Invalid User ID"}, {status: 404})
+                }
+                const result = await Recipe.find({ 
+                    userId: userId,
+                    $or: [
+                        { private: { $ne: true }},
+                        { userId: session?.user.id }
+                    ]
+                 })
+                if (result.length == 0) {
+                    return NextResponse.json({message: "No recipes with that userId"}, {status: 404})
+                }
+                return NextResponse.json({result})
+            }
+        }          
     } catch (err) {
-        console.log(err)
-        return NextResponse.json({message: "Internal Server Error"}, {status: 500});
-}};
+        return NextResponse.json({message: "Internal Server Error"}, {status: 500})
+    };
+};
 
 export async function PATCH(request: NextRequest) {
     try {

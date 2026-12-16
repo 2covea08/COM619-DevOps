@@ -5,6 +5,7 @@ import Image from "next/image";
 import { auth } from "@/lib/auth";
 import { signOut } from "@/lib/actions/auth-actions";
 import { redirect } from "next/navigation";
+import LightDarkToggle from "./DarkLightToggle"
 
 type Session = typeof auth.$Infer.Session
 
@@ -27,10 +28,7 @@ export default function Navigation({ session }: { session: Session | null }) {
                         <i className="fa fa-caret-down"></i>  
                     </button>
                     <div className="ddmContent">
-                        <a href="browse.html">Search</a>
-                        <a>Trending</a>
-                        <a>Easy</a>
-                        <a>'Gourmet'</a>
+                        {<Link href="/search">Search</Link>}
                     </div>
                 </div>
                 <div className="ddmContainer">
@@ -39,12 +37,16 @@ export default function Navigation({ session }: { session: Session | null }) {
                     </button>
                     <div className="ddmContent">
                         {session && <a>{session.user.username}</a>}
-                        <a>My Recipies</a>
-                        <a>Favorite Recipes</a>
-                        {session && <Link href="/profile">View Profile</Link>}
+                        {session && <Link href="/account/own-recipes">My Recipies</Link>}
+                        {session && <Link href="/favourites">Favorite Recipes</Link>}
+                        {session && <Link href="/account">View Profile</Link>}
+                        {session && <Link href="/create">Create Recipe</Link>}
                         {!session && <Link href={'/auth'}>Login</Link>}
                         {session && <button className="ddmButton" onClick={handleSignOut}>Sign Out</button>}
                 </div>
+            </div>
+            <div id="lghtdk">
+                <LightDarkToggle />
             </div>
         </div>
         </div>

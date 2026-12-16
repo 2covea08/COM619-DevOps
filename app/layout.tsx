@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
-import Link from "next/link";
-import { auth } from '@/lib/auth';
-import Navigation from "./components/Navigation";
-import { headers } from "next/headers";
 import AuthNavigation from "./components/authnav";
-import { PrefProvider } from "./components/preferences";
+import { PreferencesProvider } from "./components/PreferencesProvider";
 import { Suspense } from "react";
 
 const geistSans = Geist({
@@ -19,18 +16,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export default async function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
+const darkLightScript = `
+try {
+    if (localStorage.getItem("darkmode") === "active") {
+      document.documentElement.classList.add("darkmode")
+    }
+  } catch (e) {}
+`
+
+export default function RootLayout({ children, }: Readonly<{children: React.ReactNode}>) {
   return (
     <html 
     lang="en"
     className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    suppressHydrationWarning
     >
-    <body>
-        <Suspense fallback={<div />}>
-            <AuthNavigation />
-        </Suspense>
-        <PrefProvider>{children}</PrefProvider>
-    </body>
+      <body>
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: darkLightScript }}
+        />
+          <PreferencesProvider>
+            <Suspense fallback={<div />}>
+              <AuthNavigation />
+            </Suspense>
+            <Suspense fallback={<div />}>
+              {children}
+            </Suspense>
+          </PreferencesProvider>
+      </body>
     </html>
   );
 }
