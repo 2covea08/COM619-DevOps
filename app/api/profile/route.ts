@@ -34,13 +34,11 @@ export async function GET(request: NextRequest) {
 
         const user = await db.collection("user").findOne(
             {_id: new mongoose.Types.ObjectId(params)}, 
-            {projection: { name: 1, displayName: 1, createdAt: 1 }})
+            {projection: { name: 1, displayUsername: 1, createdAt: 1 }})
         if (!user) {
             return NextResponse.json({message: "No user found"}, {status: 404})
         }
-        const extra = await User.findOne(
-            {userId: params},
-            )
+        const extra = await User.findOne({ userId: params }).select("bio image -_id")
         const recipe = await Recipe.find({userId: user._id, private: { $ne: true }})
 
         return NextResponse.json({user, extra, recipe}, {status: 200})

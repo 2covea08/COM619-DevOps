@@ -26,6 +26,7 @@ type Recipe = {
   likes: number;
   authorName: string;
   isFavourite: boolean;
+  userId?: string
 };
 
 type Status = 'loading' | 'success' | 'notFound' | 'error';
@@ -168,7 +169,19 @@ export default function RecipePage() {
                   <h1 id="mainTitle">{recipe.rcpName}</h1>
 
                   <p className="byline">
-                    {recipe.authorName ? `By ${recipe.authorName} - ` : ''}
+                    {(recipe.authorName || recipe.userId) && (
+                      <>
+                        By{' '}
+                        {recipe.userId ? (
+                          <Link href={`/profile/${recipe.userId}`}>
+                            {recipe.authorName || 'View profile'}
+                          </Link>
+                        ) : (
+                          recipe.authorName
+                        )}
+                        {totalTime > 0 && ' - '}
+                      </>
+                    )}
                     {totalTime > 0 ? `${totalTime} mins` : ''}
                   </p>
 
