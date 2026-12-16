@@ -11,7 +11,7 @@ interface RouteParams {
     }>;
 }
 
- export async function DELETE({ params } : RouteParams) {
+export async function DELETE(request: NextRequest, { params }: RouteParams) {
     try {
         await dbConnect();
 
@@ -22,22 +22,18 @@ interface RouteParams {
 
         const { id } = await params
         if (!mongoose.isValidObjectId(id)) {
-            return NextResponse.json({message: "Invalid Comment ID"}, {status: 404})
-        }
-        const check = await Comment.findOne({
-            _id: id
-        })
-        if (check.userId != session.user.id) {
-            return NextResponse.json({message: "Unable to delete comment: Unauthorized"}, {status: 401})
+            return NextResponse.json({message: "Invalid Comment ID"}, {status: 400})
         }
 
-        const comment = await Comment.deleteOne({
-            _id: id,
-            userId: new mongoose.Types.ObjectId(session.user.id)
-        });
-        if (comment.deletedCount === 0) {
+        const comment = await Comment.findById(id)
+        if (!comment) {
             return NextResponse.json({message: "Comment not found"}, {status: 404})
         }
+        if (String(comment.userId) !== session.user.id) {
+            return NextResponse.json({message: "Unable to delete comment: Unauthorized"}, {status: 403})
+        }
+
+        await comment.deleteOne()
 
         return NextResponse.json({message: "Comment Deleted Successfully!", comment}, {status: 200})
 
@@ -45,7 +41,7 @@ interface RouteParams {
         console.log(err)
         return NextResponse.json({message: "Internal Server Error"}, {status: 500});
     }
-} 
+}
 
 export async function PATCH(request: NextRequest, { params } : RouteParams) {
     try {
