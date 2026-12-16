@@ -37,7 +37,7 @@ export default function Auth() {
                     alert("Failed to sign up")
                     return;
                 }
-            } router.push("/index")
+            } router.push("/")
         } catch(err) {
             alert(err)
         }
