@@ -984,19 +984,24 @@ body{
     border-color: #e0b400;
 }
 
-.recipe {
+.recipe, .recipeCard {
     position: relative;
 }
 
-.recipe .cardLink::after {
+.recipe .cardLink::after, .recipeCard .cardLink::after {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-.recipe .favButton {
+.recipe .favButton, .recipeCard .favButton {
     position: relative;
     z-index: 1;
+}
+
+.cardLink {
+    color: inherit;
+    text-decoration: none;
 }
 
 .wrap:has(#rcpHero){

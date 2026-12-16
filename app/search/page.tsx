@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 interface Recipe {
     _id: string;
@@ -133,7 +134,11 @@ function SearchContent() {
                                     <img src={recipe.image.url} alt={recipe.rcpName} />
                                 )}
                             </div>
-                            <h2>{recipe.rcpName}</h2>
+                            <h2>
+                                <Link href={`/recipedetails/${recipe._id}`} className="cardLink">
+                                    {recipe.rcpName}
+                                </Link>
+                            </h2>
                             <p>Prep Time: {recipe.prepTime} mins - Cook Time: {recipe.cookTime} mins - Servings: {recipe.servings}</p>
                             <button
                                 className={`favButton ${savedIds.has(recipe._id) ? "saved" : ""}`}
