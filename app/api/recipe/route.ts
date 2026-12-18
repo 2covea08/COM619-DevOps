@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
 
         await Step.insertMany(recipeSteps);
 
-        return NextResponse.json({message: "Recipe created successfully!"}, {status: 200});
+        return NextResponse.json({message: "Recipe created successfully!", rcpId: confirm._id.toString() }, {status: 200});
     } catch (error) {
         return NextResponse.json({message: {error}})
     };

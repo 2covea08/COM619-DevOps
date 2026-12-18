@@ -2,10 +2,13 @@
 import { resumePluginState } from "next/dist/build/build-context";
 import { useState, useEffect, useRef } from "react";
 import { ReactFormState } from "react-dom/client";
+import { useRouter } from "next/navigation";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 
 export default function Browse() {
+    const router = useRouter()
+
     const [rcpTitle, setRcpTitle] = useState("");
     const [rcpDesc, setRcpDesc] = useState("");
 
@@ -113,8 +116,8 @@ export default function Browse() {
             if (!response.ok) {
                 throw new Error(result.message || "Failed to POST.")
             }
-
             alert(result.message)
+            router.push(`/recipedetails/${result.rcpId}`)
         } catch (error) {
             console.error("POST error: ", error)
             alert(error instanceof Error ? error.message : "Could not save recipe.")

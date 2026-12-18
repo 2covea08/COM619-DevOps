@@ -86,7 +86,7 @@ function Profile({ userId }: { userId: string }) {
                         </div>
                         <div id="likes">
                             <h2>{totalLikes}</h2>
-                            <p>Likes</p>
+                            <p>Favourites</p>
                         </div>
                     </div>
                 </div>
@@ -119,7 +119,7 @@ function Profile({ userId }: { userId: string }) {
                             <div className="rcpStats">
                                 <div className="rcpLikes">
                                     <h2>{recipe.likes?.length ?? 0}</h2>
-                                    <p>Likes</p>
+                                    <p>Favourites</p>
                                 </div>
                             </div>
                         </div>
