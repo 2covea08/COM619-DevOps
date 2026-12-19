@@ -24,23 +24,21 @@ export async function POST(request: NextRequest) {
 
         const data = await request.json();
         const recipe = data.rcpId;
-        const rcpExists = await Recipe.exists({
-            _id: recipe
-        });
-        if (!rcpExists) {
+        if (!mongoose.isValidObjectId(recipe) || !(await Recipe.exists({ _id: recipe }))) {
             return NextResponse.json({message: "Recipe does not exist"}, {status: 404})
         };
-        if (typeof data.comment != "string" || data.comment.length > 1000) {
+        if (typeof data.comment != "string" || data.comment.length > 1000 || !data.comment.trim()) {
             return NextResponse.json({message: "Invalid Comment"}, {status: 400})
         };
 
-        const comment = await Comment.create({
+        await Comment.create({
             userId: new mongoose.Types.ObjectId(session.user.id),
+            userName: session.user.name || "Anonymous",
             rcpId: recipe,
             comment: data.comment
         });
 
-        return NextResponse.json({message: "Comment sent"}, {status: 200})
+        return NextResponse.json({message: "Comment sent"}, {status: 201})
     } catch (err) {
         console.log(err)
         return NextResponse.json({message: "Internal Server Error"}, {status: 500});
@@ -51,21 +49,24 @@ export async function GET(request: NextRequest) {
     try {
         await dbConnect();
 
-        const params = request.nextUrl.searchParams.get('recipe');
-        if (!params) {
-            return NextResponse.json({message: "Please provide a recipe"}, {status: 404});
+        const recipe = request.nextUrl.searchParams.get('recipe');
+        if (!recipe || !mongoose.isValidObjectId(recipe)) {
+            return NextResponse.json({message: "Please provide a valid recipe"}, {status: 400});
         };
 
+        const session = await auth.api.getSession({headers: await headers()});
+        const comments = await Comment.find({ rcpId: recipe }).sort({ createdAt: -1 });
 
-        const result = await Comment.find({ rcpId: params });
-        if (result.length == 0) {
-            return NextResponse.json({message: "No comments"}, {status: 404})
-        } else {
-            return NextResponse.json(result)
-        };
+        return NextResponse.json(comments.map((c) => ({
+            _id: String(c._id),
+            userName: c.userName ?? "Anonymous",
+            comment: c.comment,
+            createdAt: c.createdAt,
+            isOwner: session ? String(c.userId) === session.user.id : false
+        })));
 
     } catch (error) {
-        console.log("Failed to find comments")
+        console.log("Failed to find comments", error)
         return NextResponse.json({message: "Failed to find comments"}, {status: 500})
     };
 }

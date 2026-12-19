@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import CommentsSection from './CommentsSection';
 
 
 type Recipe = {
@@ -25,6 +26,7 @@ type Recipe = {
   likes: number;
   authorName: string;
   isFavourite: boolean;
+  userId?: string
 };
 
 type Status = 'loading' | 'success' | 'notFound' | 'error';
@@ -87,26 +89,11 @@ export default function RecipePage() {
             const data: { _id: string }[] = await res.json();
             setSaved(data.some((r) => r && r._id === id));
         } catch {
-            // ignore
+            
         }
     }
     loadSaved();
   }, [id]);
-
-  useEffect(() => {
-    if (!id) return
-    async function loadSaved() {
-      try {
-        const res = await fetch(FAVOURITES_ENDPOINT, { credentials: 'include' })
-        if (!res.ok) return
-        const data: { _id: string }[] = await res.json()
-        setSaved(data.some((r) => r && r._id === id))
-      } catch {
-
-      }
-    }
-    loadSaved()
-  }, [])
 
   function toggleHave(index: number) {
     setHave((current) => {
@@ -170,14 +157,6 @@ export default function RecipePage() {
 
           {status === 'success' && recipe && (
             <>
-              <nav className="breadcrumb" aria-label="Breadcrumb">
-                <Link href="/browse">Meals</Link>
-                <span>/</span>
-                <Link href="/favourites">Favourites</Link>
-                <span>/</span>
-                {recipe.rcpName}
-              </nav>
-
               <section id="rcpHero">
                 <div className="heroImage">
                   <img
@@ -190,7 +169,19 @@ export default function RecipePage() {
                   <h1 id="mainTitle">{recipe.rcpName}</h1>
 
                   <p className="byline">
-                    {recipe.authorName ? `By ${recipe.authorName} - ` : ''}
+                    {(recipe.authorName || recipe.userId) && (
+                      <>
+                        By{' '}
+                        {recipe.userId ? (
+                          <Link href={`/profile/${recipe.userId}`}>
+                            {recipe.authorName || 'View profile'}
+                          </Link>
+                        ) : (
+                          recipe.authorName
+                        )}
+                        {totalTime > 0 && ' - '}
+                      </>
+                    )}
                     {totalTime > 0 ? `${totalTime} mins` : ''}
                   </p>
 
@@ -287,6 +278,8 @@ export default function RecipePage() {
                   {steps.length > 0 && <p className="done">All done. Enjoy!</p>}
                 </div>
               </section>
+              <CommentsSection key={id} recipeId={id}/>
+
             </>
           )}
         </div>

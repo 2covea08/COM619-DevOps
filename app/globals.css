@@ -860,14 +860,14 @@ body{
     --card-color: #161616;
 }
 
-.rcp, .recipeCard{
-    background: var(--card-color);
-    padding: 2vh;
-    border-radius: 8px;
+.recipe, .recipeCard, .rcp {
+    position: relative;
 }
 
-.rcp .imgContainer, .recipeCard .imgContainer{
-    border: none;
+.recipe .cardLink::after, .recipeCard .cardLink::after, .rcp .cardLink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 #resultsContainer{
@@ -984,19 +984,24 @@ body{
     border-color: #e0b400;
 }
 
-.recipe {
+.recipe, .recipeCard {
     position: relative;
 }
 
-.recipe .cardLink::after {
+.recipe .cardLink::after, .recipeCard .cardLink::after {
     content: "";
     position: absolute;
     inset: 0;
 }
 
-.recipe .favButton {
+.recipe .favButton, .recipeCard .favButton {
     position: relative;
     z-index: 1;
+}
+
+.cardLink {
+    color: inherit;
+    text-decoration: none;
 }
 
 .wrap:has(#rcpHero){
@@ -1062,6 +1067,17 @@ body{
     padding: 0;
     font-size: 2.5rem;
     overflow-wrap: anywhere;
+}
+
+.byline {
+  display: block;
+  color: #6b6b60;
+  margin: 4px 0 8px;
+}
+
+.byline a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 #rcpHero .byline{
@@ -1284,4 +1300,188 @@ body{
     #rcpHero #mainTitle{
         font-size: 2rem;
     }
+}
+
+#comments {
+  margin: 40px 0 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e2dbcb;
+}
+
+#comments h2 {
+  margin: 0 0 16px;
+}
+
+#comments textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #d6cfbd;
+  border-radius: 8px;
+  background: #fffef9;
+  font: inherit;
+  resize: vertical;
+}
+
+#comments textarea:focus-visible,
+#comments button:focus-visible {
+  outline: 2px solid #d9552b;
+  outline-offset: 2px;
+}
+
+#comments button {
+  width: auto;
+  margin: 0;
+  padding: 10px 22px;
+  border: 1px solid #293f2f;
+  border-radius: 999px;
+  background: #293f2f;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#comments button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+#comments button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#comments .commentForm {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #ede9de;
+}
+
+#comments .commentForm label {
+  grid-column: 1 / -1;
+  font-weight: bold;
+}
+
+#comments .commentForm textarea {
+  grid-column: 1 / -1;
+}
+
+#comments .commentForm span {
+  color: #6f6b60;
+  font-size: 0.85rem;
+}
+
+#comments .commentList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#comments .commentList li {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: #ede9de;
+}
+
+#comments .commentList p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#comments .commentList .commentMeta {
+  margin-bottom: 8px;
+}
+
+#comments .commentMeta time {
+  margin-left: 6px;
+  color: #6f6b60;
+  font-size: 0.85rem;
+}
+
+#comments .commentActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#comments .commentList button {
+  padding: 6px 16px;
+  font-size: 0.8rem;
+}
+
+#comments .commentList li form {
+  margin: 0;
+}
+
+#comments .commentList li form textarea {
+  margin-bottom: 10px;
+}
+
+#comments .commentList li form button {
+  margin-right: 8px;
+}
+
+#comments .commentActions button,
+#comments .commentList button[type="button"] {
+  background: transparent;
+  color: #293f2f;
+}
+
+#comments .commentActions button:last-child {
+  border-color: #d9552b;
+  color: #b5421d;
+}
+
+:root {
+    --card-color: #E2DBCB;
+}
+
+.darkmode {
+    --card-color: #161616;
+}
+
+.rcp, .recipeCard {
+    background: var(--card-color);
+    padding: 2vh;
+    border-radius: 8px;
+}
+
+.rcp .imgContainer, .recipeCard .imgContainer {
+    border: none;
+}
+
+#rcpContainer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2vw;
+}
+
+#rcpContainer .recipe {
+    box-sizing: border-box;
+    width: 16vw;
+    min-width: 220px;
+    color: inherit;
+    text-decoration: none;
+}
+
+#rcpContainer .recipe .imgContainer {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+#rcpContainer .recipe .imgContainer img {
+    position: absolute;
+    inset: 0;
 }

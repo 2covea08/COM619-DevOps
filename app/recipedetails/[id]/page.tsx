@@ -7,16 +7,7 @@ import DisplayDetailsPage from "../recipedetails";
 export default function RecipeDetailPage() {
     return (
         <Suspense fallback={<p>Loading recipe...</p>}>
-            <ProtectedRecipe />
+            <DisplayDetailsPage />
         </Suspense>
     );
-}
-
-async function ProtectedRecipe() {
-    const session = await auth.api.getSession({ headers: await headers() });
-    if (!session) {
-        redirect("/auth");
-    }
-
-    return <DisplayDetailsPage />;
 }
