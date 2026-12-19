@@ -11,11 +11,7 @@ interface RouteParams {
     }>;
 }
 
-<<<<<<< HEAD
- export async function DELETE(request: NextRequest, { params } : RouteParams) {
-=======
 export async function DELETE(request: NextRequest, { params }: RouteParams) {
->>>>>>> origin/combined
     try {
         await dbConnect();
 
